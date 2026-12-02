@@ -139,7 +139,7 @@ Start with: NASA Fission Surface Power project, Moon Base Phase One
 documents.
 
 ### 10. Making oxygen and rocket fuel from moon rock
-Status: open
+Status: used 2026-12-02 moon-oxygen-from-regolith-december-2
 Question: Can astronauts live off the land on the moon?
 What the piece explains: in-situ resource utilization (ISRU), how oxygen is
 bound up in regolith, how ice could become water, air and propellant, and
