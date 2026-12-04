@@ -38,11 +38,15 @@ The older one uses hydrogen, which strips oxygen from iron oxide. The data in ha
 
 In NASA's design, methane gas flows over a pool of molten regolith. The carbon in the methane grabs oxygen from the melt and leaves as carbon monoxide. A second reactor combines that gas with hydrogen to make water and fresh methane, and an electrolyzer splits the water. The oxygen is kept. The hydrogen and the methane go around again.
 
+![The carbothermal loop. Graphic: Artemis Briefing.](https://grandmasterjc.github.io/artemis2-config/updates/images/moon-oxygen-from-regolith-december-2-carbothermal-loop.jpg)
+
 Sierra Space built the reactors. One ran in a vacuum chamber at Johnson in 2023 and a second, fully automated, in 2024, each with a laser standing in for the sun. A NASA progress review from May 2025 gives the results: more than 20% of the soil's mass came out as oxygen, and over 99.7% of the carbon was recovered for reuse. Single melts worked at a pace equal to 140 kilograms (310 pounds) of oxygen a year.
 
 ## Electricity through molten soil
 
 A second method needs no carbon or hydrogen at all. Molten regolith electrolysis melts the soil and passes a current through it. Oxygen bubbles off at one electrode, and iron, silicon and aluminum collect at the other.
+
+![A molten regolith electrolysis test at NASA's Kennedy Space Center in September 2022. Credit: NASA/Cory S. Huston.](https://grandmasterjc.github.io/artemis2-config/updates/images/moon-oxygen-from-regolith-december-2-molten-regolith.jpg)
 
 In December 2024, engineers at NASA's Kennedy Space Center in Florida tried it in a vacuum chamber with a reactor from the Houston company Lunar Resources. They heated about 55 pounds (25 kilograms) of simulated regolith to 3,100 F (1,700 C). "This is the first time NASA has produced molecular oxygen using this process," said Annie Meier, who manages the project at Kennedy. The run lasted 36 hours, 24 of them under current, and the oxygen output matched theory, according to the progress review.
 
@@ -65,6 +69,8 @@ One machine has made oxygen on another world. MOXIE, an instrument the size of a
 Nothing comparable has run on the moon. The Johnson prototype was built for flight but had no ride as of the May 2026 paper, which calls a lunar test necessary because imitation soil is an unreliable guide: under the same focused sunlight in Houston, one simulant melted within seconds and another barely fused.
 
 At 140 kilograms a year, the tested reactor would take about 70 years to fill the 10-ton order in NASA's example. At a 20% yield, that order also means digging and feeding 50 metric tons (110,000 pounds) of soil, by our arithmetic. NASA's Moon Base user's guide, issued in April, lists ISRU among the technologies still to be proven, saying it "requires both detailed knowledge of resource availability and systems to extract and process those resources."
+
+![Oxygen made so far against the need for one lunar liftoff, on a logarithmic scale. Graphic: Artemis Briefing.](https://grandmasterjc.github.io/artemis2-config/updates/images/moon-oxygen-from-regolith-december-2-grams-to-tons.jpg)
 
 Houston's clouds will not follow the hardware. Sunlight on the moon is about two and a half times as strong as it was on that August afternoon, and Paz's team predicts the same mirrors and reactor would free 9.53 grams of oxygen for every kilowatt-hour of sunlight there. The best run in Houston managed 0.51. The prediction assumes the mirrors perform as well as the laser did, and it has not been tried on real lunar soil.
 
