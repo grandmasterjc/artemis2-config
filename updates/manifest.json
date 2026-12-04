@@ -1,6 +1,17 @@
 {
   "updates": [
     {
+      "id": "moon-oxygen-from-regolith-december-2",
+      "title": "Moon soil is 45% oxygen by weight, and getting it out means melting rock at 2,900 degrees Fahrenheit",
+      "subtitle": "Oxygen is most of what a rocket burns and all of what a crew breathes. NASA and its contractors have freed it from imitation moon soil with carbon, with electricity and with focused sunlight. None of the machines has flown.",
+      "date": "2026-12-04T13:42:12Z",
+      "mission": "artemis3",
+      "premium": false,
+      "hero_image": "https://grandmasterjc.github.io/artemis2-config/updates/images/moon-oxygen-from-regolith-december-2.jpg",
+      "summary": "Oxygen is most of what a rocket burns and all of what a crew breathes. NASA and its contractors have freed it from imitation moon soil with carbon, with electricity and with focused sunlight. None of ",
+      "author": "Joachim Gresslien"
+    },
+    {
       "id": "lunar-night-power-november-25",
       "title": "The moon's night lasts two weeks, and NASA wants a nuclear reactor to get a base through it",
       "subtitle": "Sunlight disappears for up to 354 hours at a stretch and the ground cools to minus 208 degrees Fahrenheit. On Nov. 23, NASA asked industry for a 20-kilowatt fission reactor that keeps running in the dark.",
