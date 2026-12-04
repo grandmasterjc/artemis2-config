@@ -274,6 +274,14 @@ Start with: NASA Space Power and Reactor Capabilities solicitation (November 202
 Overlap: `lunar-night-power-november-25` explains why a base needs a reactor and how it makes electricity. Keep this one on radiation, shielding and safety, and give the night-power case a sentence. #12 covers natural space radiation, not the reactor's.
 Added: 2026-11-25, from `lunar-night-power-november-25`, which gave the 5 rem limit and the no-power-before-landing rule without explaining the safety reasoning behind them.
 
+### 25. How do you dig on a world with one-sixth of Earth's gravity?
+Status: open
+Question: An oxygen plant, a landing pad or a buried habitat all start with moving tons of soil. Why is that hard on the moon, and what do the machines look like?
+What the piece explains: why a light excavator cannot push hard against the ground in low gravity, how counter-rotating bucket drums cancel the digging force, why the soil is loose on top and packed hard a few inches down, what icy regolith does to a digger, and what NASA's ISRU Pilot Excavator (IPEx) and the Break the Ice challenge have shown (10 metric tons moved in five days in a simulated mission, per NASA's May 2025 ISRU progress review).
+Start with: NASA Kennedy Swamp Works material on RASSOR and IPEx, NASA Break the Ice Lunar Challenge results, NASA lunar ISRU progress review (Luxembourg Space Resources Week, May 2025), Apollo core-tube and drilling experience.
+Overlap: `moon-oxygen-from-regolith-december-2` covers what happens to the soil once it is in the reactor; this piece covers getting it there. #22 covers building with regolith, #20 covers plume damage.
+Added: 2026-12-04, from `moon-oxygen-from-regolith-december-2`, which said 10 tons of oxygen means digging 50 tons of soil without explaining how.
+
 ## Used
 
 (Move entries here, or mark them in place, once an article has been written.)

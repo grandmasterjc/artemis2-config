@@ -137,6 +137,16 @@ converts as well as it engages.
    link in first self-reply. Keep the nøkternt tone; the format itself is
    not the problem on the quiet channels — reach is.
 
+## Check 2026-12-04: the Nov. 25 lunar-night post
+
+`lunar-night-power-november-25`, nine days after posting. Bluesky: 0 likes,
+0 reposts (the 2 replies are the bot's own thread), 12 followers, up from 8
+in July. Mastodon: 0 favourites, 0 boosts. Threads numbers not yet read; the
+owner has to open
+https://www.threads.com/@artemistracker.app/post/DgLEmR7obIl in the app.
+Nothing new learned: the quiet channels are still a reach problem, not a
+format problem, and the hashtag item below is still open.
+
 ## Recommended next actions (owner to approve)
 
 - [ ] Add retry-with-backoff around the Threads publish call and fail the
