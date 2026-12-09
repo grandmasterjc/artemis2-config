@@ -148,7 +148,7 @@ Start with: NASA ISRU project pages, Moon to Mars Oxygen and Regolith
 Extraction (MOXIE) results from Mars as the nearest flown precedent.
 
 ### 11. What a year in one-sixth gravity does to the human body
-Status: open
+Status: used 2026-12-09 partial-gravity-body-december-9
 Question: We know what weightlessness does. What about partial gravity?
 What the piece explains: bone and muscle loss, fluid shifts and vision,
 balance, how little data exists for partial gravity, and how Apollo's short
