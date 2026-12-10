@@ -2934,3 +2934,19 @@
 2026-12-09T18:46:42.263174+00:00 | wrote data.json (36297 bytes)
 2026-12-09T18:46:42.275415+00:00 | wrote index.html (56521 bytes)
 2026-12-09T18:46:42.275458+00:00 | dashboard_refresh 2.0 done
+2026-12-10T20:42:49.882848+00:00 | dashboard_refresh 2.0 start
+2026-12-10T20:43:50.423363+00:00 |   ga4: ok | latest=53 28d=1614
+2026-12-10T20:43:50.423454+00:00 |   kit: ok | active=46
+2026-12-10T20:43:50.423534+00:00 |   asc: ok | reviews=50 avg=2.2
+2026-12-10T20:43:50.423602+00:00 |   revenuecat: ok | active=27 trials=1 mrr=68.7588
+2026-12-10T20:43:50.423656+00:00 |   bluesky: ok | followers=12
+2026-12-10T20:43:50.423741+00:00 |   mastodon: ok | followers=1
+2026-12-10T20:43:50.423802+00:00 |   threads: ok
+2026-12-10T20:43:50.423862+00:00 |   instagram: error | HTTP 400: {"error":{"message":"Error validating access token: Session has expired on Wednesday, 12-Aug-26 08:57:14 PDT. 
+2026-12-10T20:43:50.423915+00:00 |   push: ok
+2026-12-10T20:43:50.423966+00:00 |   roadmap: ok
+2026-12-10T20:43:50.424014+00:00 |   targets: ok
+2026-12-10T20:43:50.426794+00:00 | subscriber_history: appended date=2026-12-10 kit=46 plus=28 total=74
+2026-12-10T20:43:50.428296+00:00 | wrote data.json (36227 bytes)
+2026-12-10T20:43:50.443561+00:00 | wrote index.html (56464 bytes)
+2026-12-10T20:43:50.443618+00:00 | dashboard_refresh 2.0 done
