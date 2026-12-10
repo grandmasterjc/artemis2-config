@@ -147,6 +147,15 @@ https://www.threads.com/@artemistracker.app/post/DgLEmR7obIl in the app.
 Nothing new learned: the quiet channels are still a reach problem, not a
 format problem, and the hashtag item below is still open.
 
+## Check 2026-12-10: the Dec. 2 oxygen-from-regolith post
+
+`moon-oxygen-from-regolith-december-2`, six days after posting. Bluesky: 0
+likes, 0 reposts, 0 quotes (the 2 replies are the bot's own thread).
+Mastodon: 0 favourites, 0 boosts (2 replies, the bot's own). Same result as
+the Nov. 25 post. Threads numbers not yet read; the owner has to open
+https://www.threads.com/@artemistracker.app/post/Dgh2KJBFvqa in the app.
+Nothing new learned; the reach items below are still open.
+
 ## Recommended next actions (owner to approve)
 
 - [ ] Add retry-with-backoff around the Threads publish call and fail the

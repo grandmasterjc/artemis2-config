@@ -282,6 +282,14 @@ Start with: NASA Kennedy Swamp Works material on RASSOR and IPEx, NASA Break the
 Overlap: `moon-oxygen-from-regolith-december-2` covers what happens to the soil once it is in the reactor; this piece covers getting it there. #22 covers building with regolith, #20 covers plume damage.
 Added: 2026-12-04, from `moon-oxygen-from-regolith-december-2`, which said 10 tons of oxygen means digging 50 tons of soil without explaining how.
 
+### 26. Could a centrifuge on the moon make up for its weak gravity?
+Status: open
+Question: If one-sixth of Earth's gravity is not enough to protect bone, muscle fibers and blood flow, could astronauts top it up by spinning, in a centrifuge they ride for an hour a day or a rotating habitat?
+What the piece explains: how spinning makes artificial gravity and why a short radius means fast spin and dizziness, what the space station's mouse centrifuges showed (1 g in orbit prevented the muscle changes that 1/6 g did not), human short-arm centrifuge studies such as the AGBRESA bed rest campaign (DLR and NASA, 2019), why the moon's own gravity changes the design compared with orbit, and whether anyone has proposed hardware for a lunar base.
+Start with: Hayashi et al., Communications Biology (2023), JAXA MARS centrifuge material, DLR/NASA AGBRESA results, NASA Human Research Program artificial gravity work.
+Overlap: `partial-gravity-body-december-9` set out what 1/6 g does and does not protect. Keep this one on the engineering and physiology of adding gravity back, and give the partial-gravity findings a sentence.
+Added: 2026-12-10, from `partial-gravity-body-december-9`, which showed that several body systems seem to need more than the moon's gravity without asking what could supply the rest.
+
 ## Used
 
 (Move entries here, or mark them in place, once an article has been written.)
