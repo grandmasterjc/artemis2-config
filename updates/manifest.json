@@ -1,6 +1,17 @@
 {
   "updates": [
     {
+      "id": "partial-gravity-body-december-9",
+      "title": "Twelve people have lived in the moon's gravity, and none of them stayed longer than three days",
+      "subtitle": "NASA wants crews on the moon for weeks and eventually months. What one-sixth of Earth's gravity does to bone, muscle, eyes and balance over that time has so far been tested mostly on mice and on short airplane flights, and the early answers point in different directions.",
+      "date": "2026-12-10T14:34:02Z",
+      "mission": "artemis3",
+      "premium": false,
+      "hero_image": "https://grandmasterjc.github.io/artemis2-config/updates/images/partial-gravity-body-december-9.jpg",
+      "summary": "NASA wants crews on the moon for weeks and eventually months. What one-sixth of Earth's gravity does to bone, muscle, eyes and balance over that time has so far been tested mostly on mice and on short",
+      "author": "Joachim Gresslien"
+    },
+    {
       "id": "moon-oxygen-from-regolith-december-2",
       "title": "Moon soil is 45% oxygen by weight, and getting it out means melting rock at 2,900 degrees Fahrenheit",
       "subtitle": "Oxygen is most of what a rocket burns and all of what a crew breathes. NASA and its contractors have freed it from imitation moon soil with carbon, with electricity and with focused sunlight. None of the machines has flown.",
