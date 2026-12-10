@@ -46,7 +46,11 @@ The results, published in 2023 in Communications Biology by Takuto Hayashi of th
 
 On Earth, gravity pulls blood and other fluids toward the feet. In orbit they move toward the head, and the shift has been linked to spaceflight-associated neuro-ocular syndrome (SANS), a set of changes to the eye. A 2011 report described swelling of the optic disc and folds in the back of the eye in five of seven astronauts after about six months on the station.
 
-A NASA team tested the middle ground on parabolic airplane flights, which give reduced gravity for seconds at a time. Stuart Lee of KBR, a NASA contractor, Michael Stenger of NASA's Johnson Space Center and colleagues measured the jugular vein in the neck of nine seated volunteers. Its cross-section grew from 12 square millimeters at Earth gravity to 68 at one-quarter gravity. In their 2020 paper in Frontiers in Physiology, the authors wrote that the gravity of the moon and of Mars "would not be sufficient to prevent the headward distribution of venous blood," and that levels above half of Earth's would be needed to protect against it. Nobody yet knows whether that translates into eye damage on a long lunar stay.
+A NASA team tested the middle ground on parabolic airplane flights, which give reduced gravity for seconds at a time. Stuart Lee of KBR, a NASA contractor, Michael Stenger of NASA's Johnson Space Center and colleagues measured the jugular vein in the neck of nine seated volunteers. Its cross-section grew from 12 square millimeters at Earth gravity to 68 at one-quarter gravity. In their 2020 paper in Frontiers in Physiology, the authors wrote that the gravity of the moon and of Mars "would not be sufficient to prevent the headward distribution of venous blood," and that levels above half of Earth's would be needed to protect against it.
+
+![The level of gravity each study found was enough, or the range where it must lie, compared with the moon and Mars. Graphic: Artemis Briefing.](https://grandmasterjc.github.io/artemis2-config/updates/images/partial-gravity-body-december-9-gravity-levels.jpg)
+
+Nobody yet knows whether that translates into eye damage on a long lunar stay.
 
 ## Balance and the lunar lope
 
