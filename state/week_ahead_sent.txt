@@ -17,3 +17,4 @@ drafts/week-ahead/2026-11-15.md
 drafts/week-ahead/2026-11-22.md
 drafts/week-ahead/2026-11-29.md
 drafts/week-ahead/2026-12-06.md
+drafts/week-ahead/2026-12-13.md
