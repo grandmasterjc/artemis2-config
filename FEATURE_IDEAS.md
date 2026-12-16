@@ -159,7 +159,7 @@ Overlap: complements idea 2; if idea 2 has run, go deeper here on gravity
 alone.
 
 ### 12. Space radiation and the solar storm that fell between two Apollo flights
-Status: open
+Status: used 2026-12-16 space-radiation-solar-storms-december-16
 Question: How dangerous is radiation outside Earth's magnetic field, and what
 happens if the Sun erupts during a mission?
 What the piece explains: galactic cosmic rays versus solar particle events,
