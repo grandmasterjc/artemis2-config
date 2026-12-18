@@ -54,7 +54,7 @@ Orion has no lead-lined room. Its shelter is built when needed. Six sensors in N
 
 The crew then empties the central stowage bays and moves their contents, food, water and supplies, to the most exposed parts of the cabin, putting mass between themselves and the incoming particles. NASA designs the shelter so that a large solar event delivers no more than 150 millisieverts to the crew inside it. Simulating the October 1989 storm, the Artemis 1 radiation team calculated a peak dose rate of 95 microgray a minute in the shelter, against 414 in the open crew area.
 
-![When a solar storm arrives, and how much Orion's shelter cuts the dose. Graphic: Artemis Briefing.](https://grandmasterjc.github.io/artemis2-config/updates/images/space-radiation-solar-storms-december-16-storm-timing.jpg)
+![A solar storm hits in two waves, and Orion's shelter cuts the radiation to under a quarter. Graphic: Artemis Briefing.](https://grandmasterjc.github.io/artemis2-config/updates/images/space-radiation-solar-storms-december-16-storm-waves-v2.jpg)
 
 Stuart George, a radiation analyst at Johnson, has compared a particle storm to a bathtub filling with water. The level climbs over minutes to hours, which gives analysts time to judge whether it will overflow.
 
