@@ -1,6 +1,17 @@
 {
   "updates": [
     {
+      "id": "space-radiation-solar-storms-december-16",
+      "title": "A solar storm in August 1972 could have sickened a moonwalker within hours, and Orion's answer is a shelter built from stowage",
+      "subtitle": "Between Apollo 16 and Apollo 17, the sun threw out one of the largest particle storms ever recorded. Artemis crews will fly with radiation alarms and a plan to rebuild their cabin around themselves, but warning can be as short as a quarter of an hour.",
+      "date": "2026-12-18T23:36:57Z",
+      "mission": "artemis3",
+      "premium": false,
+      "hero_image": "https://grandmasterjc.github.io/artemis2-config/updates/images/space-radiation-solar-storms-december-16.jpg",
+      "summary": "Between Apollo 16 and Apollo 17, the sun threw out one of the largest particle storms ever recorded. Artemis crews will fly with radiation alarms and a plan to rebuild their cabin around themselves, b",
+      "author": "Joachim Gresslien"
+    },
+    {
       "id": "partial-gravity-body-december-9",
       "title": "Twelve people have lived in the moon's gravity, and none of them stayed longer than three days",
       "subtitle": "NASA wants crews on the moon for weeks and eventually months. What one-sixth of Earth's gravity does to bone, muscle, eyes and balance over that time has so far been tested mostly on mice and on short airplane flights, and the early answers point in different directions.",
