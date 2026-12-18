@@ -290,6 +290,14 @@ Start with: Hayashi et al., Communications Biology (2023), JAXA MARS centrifuge 
 Overlap: `partial-gravity-body-december-9` set out what 1/6 g does and does not protect. Keep this one on the engineering and physiology of adding gravity back, and give the partial-gravity findings a sentence.
 Added: 2026-12-10, from `partial-gravity-body-december-9`, which showed that several body systems seem to need more than the moon's gravity without asking what could supply the rest.
 
+### 27. How much moon soil it takes to shield a base from radiation
+Status: open
+Question: NASA has floated piling lunar soil over habitats to block radiation. How thick does that layer have to be, and what does it stop and not stop?
+What the piece explains: why regolith stops solar storm protons well but can turn some cosmic rays into secondary showers, the dose on the surface today (the Chang'e 4 measurement), how shielding depth trades against digging effort, lava tubes as natural shelters, and what a moonwalker caught outside would do in a storm.
+Start with: NASA Space Radiation Analysis Group, Chang'e 4 LND results (Science Advances, 2020), NASA technical reports on regolith shielding, NOAA S-scale descriptions of EVA risk.
+Overlap: `space-radiation-solar-storms-december-16` covers storm physics, warning time and Orion's shelter. Keep this one on the surface and on soil as shielding; #25 covers the digging machines.
+Added: 2026-12-19, from `space-radiation-solar-storms-december-16`, which said surface shelters could be covered with soil without saying how much is needed.
+
 ## Used
 
 (Move entries here, or mark them in place, once an article has been written.)
