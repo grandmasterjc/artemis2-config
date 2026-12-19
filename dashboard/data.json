@@ -3,13 +3,6 @@
     "status": "ok",
     "daily_users": [
       {
-        "date": "2026-09-19",
-        "active": 64,
-        "new": 16,
-        "views": 93,
-        "sessions": 66
-      },
-      {
         "date": "2026-09-20",
         "active": 70,
         "new": 15,
@@ -630,30 +623,37 @@
         "active": 41,
         "new": 12,
         "views": 62,
-        "sessions": 54
+        "sessions": 55
+      },
+      {
+        "date": "2026-12-18",
+        "active": 43,
+        "new": 8,
+        "views": 55,
+        "sessions": 51
       }
     ],
     "latest": {
-      "date": "2026-12-17",
-      "active": 41,
-      "new": 12,
-      "views": 62,
-      "sessions": 54
+      "date": "2026-12-18",
+      "active": 43,
+      "new": 8,
+      "views": 55,
+      "sessions": 51
     },
-    "total_active_28d": 1610,
-    "total_new_28d": 339,
-    "total_sessions_28d": 1793,
+    "total_active_28d": 1605,
+    "total_new_28d": 335,
+    "total_sessions_28d": 1790,
     "total_views_28d": 1991,
-    "avg_dau_7d": 51.1,
-    "avg_dau_28d": 57.5,
+    "avg_dau_7d": 48.6,
+    "avg_dau_28d": 57.3,
     "top_countries_30d": [
       {
         "country": "United States",
-        "active": 524
+        "active": 521
       },
       {
         "country": "United Kingdom",
-        "active": 151
+        "active": 157
       },
       {
         "country": "Canada",
@@ -661,19 +661,19 @@
       },
       {
         "country": "Germany",
-        "active": 69
-      },
-      {
-        "country": "Australia",
-        "active": 28
+        "active": 71
       },
       {
         "country": "Netherlands",
         "active": 28
       },
       {
-        "country": "Italy",
+        "country": "Australia",
         "active": 26
+      },
+      {
+        "country": "Italy",
+        "active": 25
       },
       {
         "country": "Spain",
@@ -689,20 +689,26 @@
       }
     ],
     "push_events_30d": {
-      "notification_receive": 995,
+      "notification_receive": 996,
       "notification_open": 188,
       "notification_dismiss": 162,
       "notification_foreground": 8,
       "notification_toggled": 8
     },
     "push_open_rate_30d": 0.9592,
-    "fetched_at": "2026-12-18T11:04:10.831975+00:00"
+    "fetched_at": "2026-12-19T10:34:26.395797+00:00"
   },
   "kit": {
     "status": "ok",
     "active_subscribers": 46,
     "inactive_subscribers": 19,
     "recent_broadcasts": [
+      {
+        "id": 27737229,
+        "subject": "What happens if the sun erupts during a moon mission?",
+        "send_at": "2026-12-19T19:30:00Z",
+        "public": true
+      },
       {
         "id": 27618790,
         "subject": "The Week Ahead, Dec 14 to 20: Artemis gets Gateway's $2.6 billion instead of the $2 billion it asked for",
@@ -756,15 +762,9 @@
         "subject": "The Week Ahead, Nov 16 to 22: SpaceX caught a Starship from orbit, and Vulcan tries again today",
         "send_at": "2026-11-15T16:00:00Z",
         "public": true
-      },
-      {
-        "id": 26961887,
-        "subject": "How do you land on the moon without GPS?",
-        "send_at": "2026-11-11T19:30:00Z",
-        "public": true
       }
     ],
-    "fetched_at": "2026-12-18T11:04:11.845081+00:00"
+    "fetched_at": "2026-12-19T10:34:27.675231+00:00"
   },
   "asc": {
     "status": "ok",
@@ -922,16 +922,16 @@
     ],
     "subscriptions": {
       "status": "ok",
-      "window_start": "2026-11-16",
-      "window_end": "2026-12-16",
+      "window_start": "2026-11-17",
+      "window_end": "2026-12-17",
       "days_with_data": 31,
       "days_attempted": 31,
       "active_subscribers": 15,
       "active_breakdown": {
         "active_total": 15,
         "by_product": {
-          "Artemis+ Monthly": 11,
-          "Artemis+ Yearly": 4
+          "Artemis+ Yearly": 4,
+          "Artemis+ Monthly": 11
         },
         "by_country": [
           {
@@ -942,21 +942,21 @@
         "arr_usd": 436.72,
         "mrr_usd": 36.39,
         "proceeds_factor": 0.85,
-        "as_of": "2026-12-16"
+        "as_of": "2026-12-17"
       },
       "events_30d": {
-        "Start Introductory Offer": 4,
+        "Start Introductory Offer": 3,
         "Renew": 8,
         "Paid Subscription from Introductory Offer": 3,
         "Cancel": 2
       },
-      "event_days_with_data": 17,
+      "event_days_with_data": 16,
       "cancel_events_30d": 2,
       "refund_events_30d": 0,
       "monthly_churn": 0.1333,
       "by_product": {
         "no.bitfactory.artemisii.tracker.monthly": {
-          "units": 12,
+          "units": 11,
           "proceeds_usd": 25.89,
           "name": "Artemis+ Monthly"
         },
@@ -967,13 +967,6 @@
         }
       },
       "by_day": [
-        {
-          "date": "2026-11-16",
-          "monthly": 1,
-          "yearly": 0,
-          "other": 0,
-          "proceeds_usd": 0.0
-        },
         {
           "date": "2026-11-18",
           "monthly": 1,
@@ -1076,7 +1069,7 @@
       "by_country": [
         {
           "country": "US",
-          "units": 12,
+          "units": 11,
           "proceeds_usd": 47.6
         },
         {
@@ -1096,20 +1089,20 @@
         }
       ],
       "by_order_type": {
-        "Free Trial Intro Offer": 4,
+        "Free Trial Intro Offer": 3,
         "Standard": 11
       },
-      "total_units_30d": 15,
+      "total_units_30d": 14,
       "total_proceeds_usd_30d": 53.89,
-      "new_subscribers_30d": 4,
+      "new_subscribers_30d": 3,
       "new_installs_30d": 39
     },
-    "fetched_at": "2026-12-18T11:05:05.267247+00:00"
+    "fetched_at": "2026-12-19T10:35:16.320385+00:00"
   },
   "play": {
     "status": "ok",
-    "window_start": "2026-11-19",
-    "window_end": "2026-12-18",
+    "window_start": "2026-11-20",
+    "window_end": "2026-12-19",
     "package": "no.bitfactory.artemisii.tracker",
     "by_product": {},
     "by_day": [],
@@ -1125,23 +1118,23 @@
     "status": "ok",
     "project_id": "projd25a15d3",
     "active_subscriptions": 27,
-    "active_trials": 3,
-    "mrr_usd": 68.7588,
-    "revenue_28d_usd": 73.4,
-    "new_customers_28d": 416,
-    "active_users_28d": 1398,
-    "fetched_at": "2026-12-18T11:05:06.743894+00:00"
+    "active_trials": 2,
+    "mrr_usd": 68.6488,
+    "revenue_28d_usd": 77.68,
+    "new_customers_28d": 423,
+    "active_users_28d": 1430,
+    "fetched_at": "2026-12-19T10:35:17.721994+00:00"
   },
   "bluesky": {
     "status": "ok",
     "handle": "artemistracker.app",
     "followers": 12,
     "following": 12,
-    "posts_total": 149,
-    "posts_7d": 0,
+    "posts_total": 152,
+    "posts_7d": 3,
     "likes_7d": 0,
     "reposts_7d": 0,
-    "fetched_at": "2026-12-18T11:05:08.060401+00:00"
+    "fetched_at": "2026-12-19T10:35:19.195671+00:00"
   },
   "mastodon": {
     "status": "ok",
@@ -1149,30 +1142,30 @@
     "username": "artemistracker",
     "followers": 1,
     "following": 4,
-    "posts_total": 112,
-    "posts_7d": 0,
+    "posts_total": 115,
+    "posts_7d": 3,
     "favs_7d": 0,
     "boosts_7d": 0,
-    "fetched_at": "2026-12-18T11:05:09.413075+00:00"
+    "fetched_at": "2026-12-19T10:35:20.663465+00:00"
   },
   "threads": {
     "status": "ok",
     "handle": "@artemistracker.app",
     "username": "artemistracker.app",
     "followers": 32,
-    "posts_7d": 0,
+    "posts_7d": 1,
     "likes_7d": 0,
-    "comments_7d": 0,
+    "comments_7d": 2,
     "reposts_7d": 0,
-    "fetched_at": "2026-12-18T11:05:11.143353+00:00"
+    "fetched_at": "2026-12-19T10:35:22.209469+00:00"
   },
   "instagram": {
     "status": "error",
-    "error": "HTTP 400: {\"error\":{\"message\":\"Error validating access token: Session has expired on Wednesday, 12-Aug-26 08:57:14 PDT. The current time is Friday, 18-Dec-26 03:05:11 PST.\",\"type\":\"OAuthException\",\"code\":190,\"e"
+    "error": "HTTP 400: {\"error\":{\"message\":\"Error validating access token: Session has expired on Wednesday, 12-Aug-26 08:57:14 PDT. The current time is Saturday, 19-Dec-26 02:35:22 PST.\",\"type\":\"OAuthException\",\"code\":190,"
   },
   "push": {
     "status": "ok",
-    "total_pushes": 27,
+    "total_pushes": 28,
     "recent": [
       {
         "timestamp_utc": "2026-06-09T17:23:18.056515+00:00",
@@ -1255,7 +1248,7 @@
         "message_id": "projects/artemis-tracker-665d8/messages/7200674829871470364"
       }
     ],
-    "fetched_at": "2026-12-18T11:05:11.312579+00:00"
+    "fetched_at": "2026-12-19T10:35:22.472837+00:00"
   },
   "roadmap": {
     "status": "ok",
@@ -1343,7 +1336,7 @@
         "note": "durable across sandbox resets"
       }
     ],
-    "fetched_at": "2026-12-18T11:05:11.312794+00:00"
+    "fetched_at": "2026-12-19T10:35:22.473179+00:00"
   },
   "targets": {
     "status": "ok",
@@ -1437,5 +1430,5 @@
       "implied_subs": 5200
     }
   },
-  "generated_at": "2026-12-18T11:05:11.312802+00:00"
+  "generated_at": "2026-12-19T10:35:22.473191+00:00"
 }
