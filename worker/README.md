@@ -39,3 +39,7 @@ Cloudflare routes are path-specific, so the two coexist on the same hostname.
 - The website only *renders* premium bodies after `/web-verify` says the
   token is valid. The raw markdown remains publicly fetchable from this
   repo; moving premium bodies behind the worker is the eventual hard fix.
+
+# Telemetry server
+
+`telemetry/` is a separate worker, still a draft. See `telemetry/README.md`.
