@@ -3,13 +3,6 @@
     "status": "ok",
     "daily_users": [
       {
-        "date": "2026-09-22",
-        "active": 57,
-        "new": 16,
-        "views": 74,
-        "sessions": 64
-      },
-      {
         "date": "2026-09-23",
         "active": 59,
         "new": 19,
@@ -631,49 +624,56 @@
         "new": 13,
         "views": 81,
         "sessions": 74
+      },
+      {
+        "date": "2026-12-21",
+        "active": 55,
+        "new": 11,
+        "views": 73,
+        "sessions": 64
       }
     ],
     "latest": {
-      "date": "2026-12-20",
-      "active": 62,
-      "new": 13,
-      "views": 81,
-      "sessions": 74
+      "date": "2026-12-21",
+      "active": 55,
+      "new": 11,
+      "views": 73,
+      "sessions": 64
     },
-    "total_active_28d": 1599,
-    "total_new_28d": 325,
-    "total_sessions_28d": 1794,
-    "total_views_28d": 1983,
-    "avg_dau_7d": 60.1,
-    "avg_dau_28d": 57.1,
+    "total_active_28d": 1592,
+    "total_new_28d": 323,
+    "total_sessions_28d": 1793,
+    "total_views_28d": 1984,
+    "avg_dau_7d": 60.0,
+    "avg_dau_28d": 56.9,
     "top_countries_30d": [
       {
         "country": "United States",
-        "active": 549
+        "active": 523
       },
       {
         "country": "United Kingdom",
-        "active": 157
+        "active": 148
       },
       {
         "country": "Canada",
-        "active": 77
+        "active": 74
       },
       {
         "country": "Germany",
-        "active": 69
+        "active": 64
       },
       {
         "country": "Australia",
-        "active": 30
+        "active": 29
       },
       {
         "country": "Netherlands",
-        "active": 28
+        "active": 26
       },
       {
         "country": "Italy",
-        "active": 26
+        "active": 25
       },
       {
         "country": "Spain",
@@ -681,7 +681,7 @@
       },
       {
         "country": "Mexico",
-        "active": 19
+        "active": 20
       },
       {
         "country": "Brazil",
@@ -689,14 +689,14 @@
       }
     ],
     "push_events_30d": {
-      "notification_receive": 1217,
-      "notification_open": 254,
-      "notification_dismiss": 184,
-      "notification_foreground": 9,
-      "notification_toggled": 8
+      "notification_receive": 973,
+      "notification_open": 202,
+      "notification_dismiss": 150,
+      "notification_foreground": 8,
+      "notification_toggled": 7
     },
-    "push_open_rate_30d": 0.9658,
-    "fetched_at": "2026-12-21T12:48:27.784547+00:00"
+    "push_open_rate_30d": 0.9619,
+    "fetched_at": "2026-12-22T12:30:30.042947+00:00"
   },
   "kit": {
     "status": "ok",
@@ -764,7 +764,7 @@
         "public": true
       }
     ],
-    "fetched_at": "2026-12-21T12:48:28.595941+00:00"
+    "fetched_at": "2026-12-22T12:30:31.558795+00:00"
   },
   "asc": {
     "status": "ok",
@@ -922,8 +922,8 @@
     ],
     "subscriptions": {
       "status": "ok",
-      "window_start": "2026-11-19",
-      "window_end": "2026-12-19",
+      "window_start": "2026-11-20",
+      "window_end": "2026-12-20",
       "days_with_data": 31,
       "days_attempted": 31,
       "active_subscribers": 16,
@@ -942,39 +942,32 @@
         "arr_usd": 457.63,
         "mrr_usd": 38.14,
         "proceeds_factor": 0.85,
-        "as_of": "2026-12-19"
+        "as_of": "2026-12-20"
       },
       "events_30d": {
-        "Renew": 9,
+        "Renew": 8,
         "Reactivate": 1,
         "Start Introductory Offer": 3,
         "Paid Subscription from Introductory Offer": 3,
         "Cancel": 2
       },
-      "event_days_with_data": 17,
+      "event_days_with_data": 16,
       "cancel_events_30d": 2,
       "refund_events_30d": 0,
       "monthly_churn": 0.125,
       "by_product": {
-        "no.bitfactory.artemisii.tracker.monthly": {
-          "units": 12,
-          "proceeds_usd": 29.7,
-          "name": "Artemis+ Monthly"
-        },
         "no.bitfactory.artemisii.tracker.yearly": {
-          "units": 3,
-          "proceeds_usd": 28.0,
+          "units": 4,
+          "proceeds_usd": 42.06,
           "name": "Artemis+ Yearly"
+        },
+        "no.bitfactory.artemisii.tracker.monthly": {
+          "units": 11,
+          "proceeds_usd": 25.89,
+          "name": "Artemis+ Monthly"
         }
       },
       "by_day": [
-        {
-          "date": "2026-11-19",
-          "monthly": 1,
-          "yearly": 0,
-          "other": 0,
-          "proceeds_usd": 3.81
-        },
         {
           "date": "2026-11-20",
           "monthly": 0,
@@ -1072,6 +1065,13 @@
           "yearly": 0,
           "other": 0,
           "proceeds_usd": 3.81
+        },
+        {
+          "date": "2026-12-20",
+          "monthly": 0,
+          "yearly": 1,
+          "other": 0,
+          "proceeds_usd": 14.06
         }
       ],
       "by_country": [
@@ -1081,9 +1081,14 @@
           "proceeds_usd": 47.6
         },
         {
+          "country": "NL",
+          "units": 1,
+          "proceeds_usd": 14.06
+        },
+        {
           "country": "AU",
-          "units": 2,
-          "proceeds_usd": 7.62
+          "units": 1,
+          "proceeds_usd": 3.81
         },
         {
           "country": "DE",
@@ -1101,16 +1106,16 @@
         "Free Trial Intro Offer": 3
       },
       "total_units_30d": 15,
-      "total_proceeds_usd_30d": 57.7,
+      "total_proceeds_usd_30d": 67.95,
       "new_subscribers_30d": 3,
-      "new_installs_30d": 40
+      "new_installs_30d": 41
     },
-    "fetched_at": "2026-12-21T12:49:24.592359+00:00"
+    "fetched_at": "2026-12-22T12:31:32.606734+00:00"
   },
   "play": {
     "status": "ok",
-    "window_start": "2026-11-22",
-    "window_end": "2026-12-21",
+    "window_start": "2026-11-23",
+    "window_end": "2026-12-22",
     "package": "no.bitfactory.artemisii.tracker",
     "by_product": {},
     "by_day": [],
@@ -1129,9 +1134,9 @@
     "active_trials": 2,
     "mrr_usd": 70.5437,
     "revenue_28d_usd": 86.1,
-    "new_customers_28d": 418,
-    "active_users_28d": 1383,
-    "fetched_at": "2026-12-21T12:49:25.835077+00:00"
+    "new_customers_28d": 420,
+    "active_users_28d": 1376,
+    "fetched_at": "2026-12-22T12:31:34.077723+00:00"
   },
   "bluesky": {
     "status": "ok",
@@ -1142,7 +1147,7 @@
     "posts_7d": 3,
     "likes_7d": 0,
     "reposts_7d": 0,
-    "fetched_at": "2026-12-21T12:49:26.670328+00:00"
+    "fetched_at": "2026-12-22T12:31:35.220108+00:00"
   },
   "mastodon": {
     "status": "ok",
@@ -1154,7 +1159,7 @@
     "posts_7d": 3,
     "favs_7d": 0,
     "boosts_7d": 0,
-    "fetched_at": "2026-12-21T12:49:27.691319+00:00"
+    "fetched_at": "2026-12-22T12:31:36.744827+00:00"
   },
   "threads": {
     "status": "ok",
@@ -1165,11 +1170,11 @@
     "likes_7d": 0,
     "comments_7d": 2,
     "reposts_7d": 0,
-    "fetched_at": "2026-12-21T12:49:28.715498+00:00"
+    "fetched_at": "2026-12-22T12:31:37.809695+00:00"
   },
   "instagram": {
     "status": "error",
-    "error": "HTTP 400: {\"error\":{\"message\":\"Error validating access token: Session has expired on Wednesday, 12-Aug-26 08:57:14 PDT. The current time is Monday, 21-Dec-26 04:49:28 PST.\",\"type\":\"OAuthException\",\"code\":190,\"e"
+    "error": "HTTP 400: {\"error\":{\"message\":\"Error validating access token: Session has expired on Wednesday, 12-Aug-26 08:57:14 PDT. The current time is Tuesday, 22-Dec-26 04:31:38 PST.\",\"type\":\"OAuthException\",\"code\":190,\""
   },
   "push": {
     "status": "ok",
@@ -1256,7 +1261,7 @@
         "message_id": "projects/artemis-tracker-665d8/messages/7200674829871470364"
       }
     ],
-    "fetched_at": "2026-12-21T12:49:28.980126+00:00"
+    "fetched_at": "2026-12-22T12:31:38.102626+00:00"
   },
   "roadmap": {
     "status": "ok",
@@ -1344,7 +1349,7 @@
         "note": "durable across sandbox resets"
       }
     ],
-    "fetched_at": "2026-12-21T12:49:28.980368+00:00"
+    "fetched_at": "2026-12-22T12:31:38.103003+00:00"
   },
   "targets": {
     "status": "ok",
@@ -1438,5 +1443,5 @@
       "implied_subs": 5200
     }
   },
-  "generated_at": "2026-12-21T12:49:28.980379+00:00"
+  "generated_at": "2026-12-22T12:31:38.103018+00:00"
 }
