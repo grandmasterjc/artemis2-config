@@ -169,7 +169,7 @@ Start with: NASA Space Radiation Analysis Group, Artemis 1 MARE results, NOAA
 Space Weather Prediction Center.
 
 ### 13. What time is it on the moon
-Status: open
+Status: used 2026-12-23 moon-time-december-23
 Question: Clocks run slightly faster on the moon. Why does that matter, and
 who decides lunar time?
 What the piece explains: relativity in plain terms, the microseconds per day
