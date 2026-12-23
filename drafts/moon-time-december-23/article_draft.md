@@ -4,7 +4,7 @@ title: "A clock on the moon gains 56 microseconds a day, enough to throw navigat
 subtitle: "Time runs slightly faster on the moon than on Earth. Before crews and landers can share a navigation network there, someone has to decide what the official time is."
 date: 2026-12-23
 mission: moonbase
-premium: false
+premium: true
 hero_image: hero.jpg
 push_title: "What time is it on the moon?"
 push_body: "Clocks there gain 56 microseconds a day on ours. Here is why that matters to a lander, and who gets to set lunar time."

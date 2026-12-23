@@ -6,7 +6,7 @@
       "subtitle": "Time runs slightly faster on the moon than on Earth. Before crews and landers can share a navigation network there, someone has to decide what the official time is.",
       "date": "2026-12-23T08:08:19Z",
       "mission": "moonbase",
-      "premium": false,
+      "premium": true,
       "hero_image": "https://grandmasterjc.github.io/artemis2-config/updates/images/moon-time-december-23.jpg",
       "summary": "Time runs slightly faster on the moon than on Earth. Before crews and landers can share a navigation network there, someone has to decide what the official time is.",
       "author": "Joachim Gresslien"
