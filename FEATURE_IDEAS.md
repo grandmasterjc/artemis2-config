@@ -298,6 +298,14 @@ Start with: NASA Space Radiation Analysis Group, Chang'e 4 LND results (Science 
 Overlap: `space-radiation-solar-storms-december-16` covers storm physics, warning time and Orion's shelter. Keep this one on the surface and on soil as shielding; #25 covers the digging machines.
 Added: 2026-12-19, from `space-radiation-solar-storms-december-16`, which said surface shelters could be covered with soil without saying how much is needed.
 
+### 28. How an atomic clock works, and what it takes to run one on the moon
+Status: open
+Question: Lunar time is meant to come from atomic clocks on and around the moon. What is ticking inside one, and can it survive there?
+What the piece explains: how atoms replace a pendulum (the second is defined by 9,192,631,770 cycles of a cesium transition), why good clocks still drift and why timekeepers average many of them, what NASA's Deep Space Atomic Clock showed in orbit, what a clock on the surface would face (dust, two weeks of cold and dark, the need for steady power), and the trade between putting clocks on the ground and in orbit.
+Start with: NASA/JPL Deep Space Atomic Clock results, NIST material on atomic clocks and the definition of the second, NASA lunar time page, White House lunar time memo (April 2024).
+Overlap: `moon-time-december-23` covers relativity, why navigation needs a shared time and who decides it. Keep this one on the hardware, and give the 56-microsecond effect a sentence. #9's article covers surviving the lunar night.
+Added: 2026-12-23, from `moon-time-december-23`, which said lunar time would come from an ensemble of atomic clocks without explaining how one works or whether it can run on the surface.
+
 ## Used
 
 (Move entries here, or mark them in place, once an article has been written.)

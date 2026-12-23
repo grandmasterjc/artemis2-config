@@ -156,6 +156,18 @@ the Nov. 25 post. Threads numbers not yet read; the owner has to open
 https://www.threads.com/@artemistracker.app/post/Dgh2KJBFvqa in the app.
 Nothing new learned; the reach items below are still open.
 
+## Check 2026-12-23: the Dec. 16 radiation and Dec. 9 gravity posts
+
+`space-radiation-solar-storms-december-16`, five days after posting. Bluesky:
+0 likes, 0 reposts, 0 quotes. Mastodon: 0 favourites, 0 boosts.
+`partial-gravity-body-december-9`, 13 days after posting. Bluesky: 1 like, 0
+reposts, 0 quotes. Mastodon: 0 favourites, 0 boosts. The 2 replies on each
+are the bot's own thread. Followers: 12 on Bluesky, unchanged since Dec. 4,
+and 1 on Mastodon. Threads numbers not yet read; the owner has to open
+https://www.threads.com/@artemistracker.app/post/DhG9ph9oKMr and
+https://www.threads.com/@artemistracker.app/post/Dgx9VhClsyK in the app.
+Nothing new learned; the reach items below are still open.
+
 ## Recommended next actions (owner to approve)
 
 - [ ] Add retry-with-backoff around the Threads publish call and fail the
