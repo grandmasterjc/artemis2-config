@@ -1,6 +1,17 @@
 {
   "updates": [
     {
+      "id": "moon-time-december-23",
+      "title": "A clock on the moon gains 56 microseconds a day, enough to throw navigation off by 10 miles",
+      "subtitle": "Time runs slightly faster on the moon than on Earth. Before crews and landers can share a navigation network there, someone has to decide what the official time is.",
+      "date": "2026-12-23T08:08:19Z",
+      "mission": "moonbase",
+      "premium": false,
+      "hero_image": "https://grandmasterjc.github.io/artemis2-config/updates/images/moon-time-december-23.jpg",
+      "summary": "Time runs slightly faster on the moon than on Earth. Before crews and landers can share a navigation network there, someone has to decide what the official time is.",
+      "author": "Joachim Gresslien"
+    },
+    {
       "id": "space-radiation-solar-storms-december-16",
       "title": "A solar storm in August 1972 could have sickened a moonwalker within hours, and Orion's answer is a shelter built from stowage",
       "subtitle": "Between Apollo 16 and Apollo 17, the sun threw out one of the largest particle storms ever recorded. Artemis crews will fly with radiation alarms and a plan to rebuild their cabin around themselves, but warning can be as short as a quarter of an hour.",
