@@ -75,8 +75,9 @@ Without an exact launch time no numbers are approved, so there are four sources:
    the text "Data by RocketLaunch.Live" wherever their data is displayed. The
    iOS app does not display the launch time from this server.
 3. **`state/launch-artemis-3.json`**, saved from Launch Library by the GitHub job
-   `launch-time.yml` every three hours. GitHub's addresses change from run to
-   run, so it is refused less often. It never replaces newer data. The job fails,
+   `launch-time.yml` every hour, and every ten minutes from two days before the
+   launch to one day after it. GitHub's addresses change from run to run, so it
+   is refused less often. It never replaces newer data. The job fails,
    and GitHub sends an email, when the file is more than three days old.
 4. **`LAUNCH_TIME`** in `wrangler.jsonc`, set by hand. It wins over all. Empty it
    again after the flight, and update it if the launch slips.
