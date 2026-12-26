@@ -28,7 +28,7 @@ Cadence is a second part of the problem. The plan assumes SpaceX can turn a laun
 
 Orion returns from the moon at about 25,000 miles per hour (40,000 kilometers per hour), and the shield that protects it lost more material than predicted on the uncrewed Artemis 1 flight in 2022. NASA traced the cause and, rather than rebuild the shield, flew Artemis 2 on a modified reentry path.
 
-That decision was tested in April. Orion splashed down off San Diego on April 10 after a 694,481-mile (1.1 million-kilometer) trip around the moon. NASA's April 20 assessment said the char loss seen on Artemis 1 "was significantly reduced, both in terms of quantity and size," and that performance matched arc jet ground tests run after Artemis 1. The agency reported "no unusual conditions identified."
+That decision was tested in April. Orion splashed down off San Diego on April 10 after a 695,081-mile (1.1 million-kilometer) trip around the moon. NASA's April 20 assessment said the char loss seen on Artemis 1 "was significantly reduced, both in terms of quantity and size," and that performance matched arc jet ground tests run after Artemis 1. The agency reported "no unusual conditions identified."
 
 This is the risk that has moved furthest toward closed. Detailed checks remain, including sample extraction and X-ray scans at Marshall Space Flight Center. NASA will use those results to confirm the material behaved as the surface inspection suggests.
 

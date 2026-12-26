@@ -12,7 +12,7 @@ push_body: "A hardware comparison of the two moon programs: rockets, capsules an
 
 On Feb. 11, a rocket lifted off from a new launch pad at Wenchang, on China's Hainan Island. Atop it sat a prototype of Mengzhou, the capsule China plans to send to the moon. At the moment of greatest aerodynamic stress, the capsule fired its escape motor, pulled clear and came down under parachutes in the South China Sea. The first stage slowed itself, hovered a few meters above the water and splashed down nearby. The China Manned Space Agency (CMSA) called the flight a low-altitude demonstration and verification test.
 
-Two months later, NASA's Orion capsule completed a trip that Mengzhou has not yet attempted. Artemis 2 carried four astronauts 694,481 miles (1.1 million kilometers) around the moon and splashed down off San Diego on April 10. Those two events are the clearest picture of where the two lunar programs stand. What has each country actually built and flown, and what does it still have to prove?
+Two months later, NASA's Orion capsule completed a trip that Mengzhou has not yet attempted. Artemis 2 carried four astronauts 695,081 miles (1.1 million kilometers) around the moon and splashed down off San Diego on April 10. Those two events are the clearest picture of where the two lunar programs stand. What has each country actually built and flown, and what does it still have to prove?
 
 ---
 
