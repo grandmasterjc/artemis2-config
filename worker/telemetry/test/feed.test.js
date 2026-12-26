@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseArow, parseArowTime } from '../src/arow.js';
 import { emptyState, ingest, publicView, telemetryPollSeconds } from '../src/feed.js';
-import { launchPollSeconds, parseLaunch } from '../src/launch.js';
+import { launchPollSeconds, needsBackup, parseBackup, parseLaunch } from '../src/launch.js';
 import { MISSIONS } from '../src/missions.js';
 import { altitudeKm, distance, norm } from '../src/physics.js';
 import { arowFile, arowTime, orbit, orbitFile } from './helpers.js';
@@ -186,4 +186,25 @@ test('NASA time stamps', () => {
   assert.equal(parseArowTime(arowTime(T)), T);
   for (const bad of ['', undefined, '2026-04-02', '2026:000:00:00:00', '2026:092:25:00:00']) assert.equal(parseArowTime(bad), null);
   assert.ok(norm(parseArow(orbitFile(T)).sample.position) > 6800);
+});
+
+test('the backup launch source is only trusted with an exact time for the right mission', () => {
+  const now = Date.parse('2027-06-29T12:00:00Z');
+  const list = (l) => ({ result: [{ name: 'Starlink', provider: { slug: 'spacex' }, t0: '2027-06-29T14:00Z' }, l] });
+  const artemis = { name: 'Artemis III', provider: { slug: 'nasa' }, t0: '2027-06-30T14:00Z' };
+  assert.equal(parseBackup(list(artemis), 'Artemis III', now).net, Date.parse('2027-06-30T14:00:00Z'));
+  for (const bad of [
+    { ...artemis, t0: null, win_open: '2027-06-30T00:00Z' }, { ...artemis, t0: 'soon' },
+    { ...artemis, name: 'Artemis IV' }, { ...artemis, provider: { slug: 'spacex' } }, null,
+  ]) assert.equal(parseBackup(list(bad), 'Artemis III', now), null);
+  for (const bad of [null, {}, { result: 'no' }]) assert.equal(parseBackup(bad, 'Artemis III', now), null);
+});
+
+test('launch lookups: sooner after a refusal, and the backup only when Launch Library is silent', () => {
+  const now = Date.parse('2027-01-01T00:00:00Z');
+  const launch = { net: Date.parse('2027-06-30T00:00:00Z'), precisionId: 7, source: 'Launch Library 2', checkedAt: now - 60e3 };
+  assert.deepEqual([launchPollSeconds(launch, now), launchPollSeconds(launch, now, true)], [900, 300]);
+  assert.equal(needsBackup(launch, now), false);
+  assert.equal(needsBackup({ ...launch, checkedAt: now - 2 * 3600e3 }, now), true);
+  assert.equal(needsBackup(null, now), true);
 });

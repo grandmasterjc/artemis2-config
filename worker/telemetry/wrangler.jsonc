@@ -21,7 +21,11 @@
     // the server says "not_connected" and never shows any numbers.
     "AROW_URL": "",
     "POLL_SECONDS": 20,
-    "LAUNCH_URL": "https://ll.thespacedevs.com/2.3.0/launches/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/?format=json"
+    "LAUNCH_URL": "https://ll.thespacedevs.com/2.3.0/launches/8034d81b-af96-460c-a7b7-5c8e7f1a1d86/?format=json",
+    // Asked when Launch Library has not answered for an hour.
+    "BACKUP_LAUNCH_URL": "https://fdo.rocketlaunch.live/json/launches/next/5",
+    // Last resort: an exact time such as "2027-06-30T14:00:00Z". Wins over both.
+    "LAUNCH_TIME": ""
   },
   "observability": {
     "enabled": true,

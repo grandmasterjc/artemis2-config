@@ -97,7 +97,7 @@ export function publicView(state, mission, now, connected) {
       precision: launch.precision,
       status: launch.status,
       checked_at: iso(launch.checkedAt),
-      source: 'Launch Library 2',
+      source: launch.source,
     },
     telemetry: {
       status,

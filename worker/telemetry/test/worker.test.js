@@ -10,18 +10,18 @@ import { orbitFile } from './helpers.js';
 const root = fileURLToPath(new URL('../src/', import.meta.url));
 const BASE = 'https://api.artemistracker.app/v1/telemetry/artemis-3';
 
-function server(t, { nasa, launch = inFlight, connected = true }) {
-  const calls = { nasa: 0, launch: 0 };
+function server(t, { nasa, launch = inFlight, backup = () => Response.json({ result: [] }), launchTime = '', connected = true }) {
+  const calls = { nasa: 0, launch: 0, backup: 0 };
   const mf = new Miniflare(convertV4MiniflareOptions({
     modulesRoot: root,
     modules: ['index.js', ...readdirSync(root).filter((f) => f !== 'index.js')].map((f) => ({ type: 'ESModule', path: root + f })),
     compatibilityDate: '2026-12-16',
     durableObjects: { FEED: { className: 'MissionFeed', useSQLite: true } },
-    bindings: { POLL_SECONDS: 1, AROW_URL: connected ? 'https://nasa.test/file.txt' : '', LAUNCH_URL: 'https://launch.test/a3' },
+    bindings: { POLL_SECONDS: 1, AROW_URL: connected ? 'https://nasa.test/file.txt' : '', LAUNCH_URL: 'https://launch.test/a3', BACKUP_LAUNCH_URL: 'https://backup.test/next', LAUNCH_TIME: launchTime },
     outboundService: (request) => {
-      const who = new URL(request.url).hostname === 'nasa.test' ? 'nasa' : 'launch';
+      const who = new URL(request.url).hostname.split('.')[0];
       calls[who]++;
-      return who === 'nasa' ? nasa(calls.nasa) : launch();
+      return { nasa, launch, backup }[who](calls[who]);
     },
   }));
   t.after(() => mf.dispose());
@@ -86,6 +86,36 @@ describe('the running server', { concurrency: true }, () => {
     assert.equal(body.telemetry_problem, 'file_too_large');
     assert.equal(body.launch_problem, 'no_contact');
     assert.equal((await until(() => true)).launch, null);
+  });
+
+  const refused = () => new Response('slow down', { status: 429 });
+  const minutesAgo = (n) => new Date(Date.now() - n * 60e3).toISOString();
+
+  test('when Launch Library refuses us, the backup time is used and numbers are shown', async (t) => {
+    const { get, until } = server(t, {
+      nasa: () => new Response(orbitFile(Date.now() - 4000)), launch: refused,
+      backup: () => Response.json({ result: [{ name: 'Artemis III', provider: { slug: 'nasa' }, t0: minutesAgo(120) }] }),
+    });
+    const body = await until((b) => b.telemetry.status === 'live');
+    assert.equal(body.launch.source, 'RocketLaunch.Live');
+    assert.equal((await get('/health')).body.launch_problem, 'http_429');
+  });
+
+  test('a time set by hand works when both launch services are down', async (t) => {
+    const { until, calls } = server(t, {
+      nasa: () => new Response(orbitFile(Date.now() - 4000)), launch: refused, backup: refused, launchTime: minutesAgo(120),
+    });
+    const body = await until((b) => b.telemetry.status === 'live');
+    assert.equal(body.launch.source, 'Set by hand');
+    assert.deepEqual([calls.launch, calls.backup], [0, 0]);
+  });
+
+  test('without any launch time no number is shown', async (t) => {
+    const { get, until } = server(t, { nasa: () => new Response(orbitFile(Date.now() - 4000)), launch: refused, backup: refused });
+    await until((b) => b.telemetry.status === 'waiting');
+    await sleep(2500);
+    const { body } = await get('/health');
+    assert.deepEqual([body.telemetry_problem, body.telemetry_accepted_at], ['launch_time_unknown', null]);
   });
 
   test('unknown addresses and methods are refused', async (t) => {

@@ -62,6 +62,23 @@ released yet. The Android app does not read it.
 
 Ascent and re-entry are outside the limits, so those minutes show dashes.
 
+## Where the launch time comes from
+
+Without an exact launch time no numbers are approved, so there are three sources:
+
+1. **Launch Library 2.** Free use is limited per address, and Cloudflare's
+   addresses are shared, so we are often refused (`http_429`). The server then
+   tries again every 5 minutes, and remembers the last answer. An `LL2_API_KEY`
+   secret would give us our own limit.
+2. **RocketLaunch.Live**, when Launch Library has been silent for an hour. It
+   lists only the next five launches, so it helps in the last days. They ask for
+   the text "Data by RocketLaunch.Live" wherever their data is displayed. The
+   iOS app does not display the launch time from this server.
+3. **`LAUNCH_TIME`** in `wrangler.jsonc`, set by hand. It wins over both. Empty it
+   again after the flight, and update it if the launch slips.
+
+`/health` shows which one is in use as `launch_source`.
+
 ## What Artemis II taught us
 
 Measured on 5,255 real AROW files from the first two days of the flight,
@@ -90,10 +107,7 @@ rebuilds the real test data from its two public sources.
       (`AROW_FORMAT` in `src/missions.js`)
 - [ ] Narrow the altitude limits when the flight plan is published
 - [ ] Release iOS 2.8.0, and make the Android app read this server
-- [ ] A dependable launch time. Without an exact one the server approves no
-      numbers. Launch Library limits free use per address, and Cloudflare's
-      addresses are shared: the first call after deployment got `http_429`. An
-      `LL2_API_KEY` secret gives us our own limit
+- [ ] Check in `/health` that the launch time is exact and correct
 - [ ] Workers Paid plan. The free plan's 100,000 requests a day is about 35
       phones asking every 30 seconds around the clock
 - [ ] After splashdown: set `endedAt` in `src/missions.js` and deploy

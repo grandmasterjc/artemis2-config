@@ -14,15 +14,41 @@ export function parseLaunch(json, now) {
     status: json.status.name ?? null,
     updatedAt: Date.parse(json.last_updated) || null,
     checkedAt: now,
+    source: 'Launch Library 2',
   };
 }
+
+const exactTime = (net, source, now) =>
+  Number.isFinite(net)
+    ? { net, precisionId: EXACT, precision: 'Minute', statusId: null, status: null, updatedAt: null, checkedAt: now, source }
+    : null;
+
+/**
+ * RocketLaunch.Live lists the next five launches for free. Only a planned
+ * T-0 (`t0`) counts: `win_open` can be a placeholder.
+ */
+export function parseBackup(json, name, now) {
+  const found = json?.result?.find?.((l) => l?.provider?.slug === 'nasa' && l.name?.trim() === name);
+  return found?.t0 ? exactTime(Date.parse(found.t0), 'RocketLaunch.Live', now) : null;
+}
+
+/** The time the owner has set by hand. It wins over every other source. */
+export const parseManual = (text, now) => (text ? exactTime(Date.parse(text), 'Set by hand', now) : null);
+
+/** After this long without Launch Library, ask the backup too. */
+const BACKUP_AFTER_MS = 3600e3;
+export const needsBackup = (launch, now) =>
+  !launch || launch.source !== 'Launch Library 2' || now - launch.checkedAt > BACKUP_AFTER_MS;
 
 /** "30 June, month" is a placeholder, not a time to count down to. */
 export const isExact = (launch) => launch?.precisionId != null && launch.precisionId <= EXACT;
 export const hasLaunched = (launch, now) => isExact(launch) && LAUNCHED.has(launch.statusId) && now >= launch.net;
 
-/** The free Launch Library tier allows 15 calls an hour. */
-export function launchPollSeconds(launch, now) {
+/**
+ * The free Launch Library tier allows 15 calls an hour and address. Cloudflare
+ * shares its addresses, so we are often refused, and then try again sooner.
+ */
+export function launchPollSeconds(launch, now, failed = false) {
   const near = isExact(launch) && Math.abs(launch.net - now) < 24 * 3600e3;
-  return near ? 300 : 900;
+  return near || failed ? 300 : 900;
 }

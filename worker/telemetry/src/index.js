@@ -9,7 +9,7 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import { emptyState, ingest, publicView, telemetryPollSeconds } from './feed.js';
-import { launchPollSeconds, parseLaunch } from './launch.js';
+import { launchPollSeconds, needsBackup, parseBackup, parseLaunch, parseManual } from './launch.js';
 import { MISSIONS } from './missions.js';
 
 const MAX_BYTES = 1_000_000;
@@ -48,7 +48,7 @@ export class MissionFeed extends DurableObject {
     if (!mission) return;
     let wait = 300;
     try {
-      let state = await this.updateLaunch(this.load());
+      let state = await this.updateLaunch(this.load(), mission);
       if (this.env.AROW_URL && !(mission.endedAt && Date.now() >= Date.parse(mission.endedAt))) {
         state = await this.updateTelemetry(state, mission);
         wait = telemetryPollSeconds(state, Date.now(), this.env.POLL_SECONDS);
@@ -62,9 +62,12 @@ export class MissionFeed extends DurableObject {
     }
   }
 
-  async updateLaunch(state) {
+  async updateLaunch(state, mission) {
     const now = Date.now();
-    if (now - state.launchTriedAt < launchPollSeconds(state.launch, now) * 1000) return state;
+    const manual = parseManual(this.env.LAUNCH_TIME, now);
+    if (manual) return { ...state, launch: manual, launchProblem: null };
+    const failed = Boolean(state.launchProblem);
+    if (now - state.launchTriedAt < launchPollSeconds(state.launch, now, failed) * 1000) return state;
     const next = { ...state, launchTriedAt: now };
     try {
       const key = this.env.LL2_API_KEY;
@@ -73,9 +76,19 @@ export class MissionFeed extends DurableObject {
       if (!launch) throw new Error('unreadable launch');
       return { ...next, launch, launchProblem: null };
     } catch (error) {
-      // Keep the last known time. checked_at tells how old it is.
       console.warn(JSON.stringify({ event: 'launch_failed', problem: reason(error) }));
-      return { ...next, launchProblem: reason(error) };
+      const backup = needsBackup(state.launch, now) ? await this.backupLaunch(mission, now) : null;
+      // Without a backup, keep the last known time. checked_at tells how old it is.
+      return { ...next, launch: backup ?? state.launch, launchProblem: reason(error) };
+    }
+  }
+
+  async backupLaunch(mission, now) {
+    try {
+      return parseBackup(JSON.parse(await fetchText(this.env.BACKUP_LAUNCH_URL)), mission.name, now);
+    } catch (error) {
+      console.warn(JSON.stringify({ event: 'backup_launch_failed', problem: reason(error) }));
+      return null;
     }
   }
 
@@ -111,6 +124,7 @@ export class MissionFeed extends DurableObject {
       telemetry_rejected: s.rejected,
       launch_problem: s.launchProblem,
       launch_checked_at: iso(s.launch?.checkedAt),
+      launch_source: s.launch?.source ?? null,
     };
   }
 }
