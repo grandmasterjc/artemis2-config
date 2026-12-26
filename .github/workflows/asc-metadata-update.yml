@@ -11,7 +11,12 @@ on:
           - show-builds
           - dry-run
           - apply
+          - attach-build
         default: show-current
+      build:
+        description: "Build number, for attach-build only"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -35,6 +40,7 @@ jobs:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+          BUILD_NUMBER: ${{ inputs.build }}
         run: |
           case "${{ inputs.mode }}" in
             show-current)
@@ -48,5 +54,8 @@ jobs:
               ;;
             apply)
               python scripts/update_asc_metadata.py
+              ;;
+            attach-build)
+              python scripts/update_asc_metadata.py --attach-build "${BUILD_NUMBER:?build number missing}"
               ;;
           esac

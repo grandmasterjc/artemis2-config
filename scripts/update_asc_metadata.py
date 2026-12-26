@@ -209,7 +209,12 @@ def show_current(token: str, app_id: str) -> None:
             print(f"  promotionalText: {la.get('promotionalText')}")
             print(f"  keywords: {la.get('keywords')}")
             desc = la.get('description') or ''
-            print(f"  description (first 300): {desc[:300]}")
+            if state == "PREPARE_FOR_SUBMISSION":
+                # The draft may have been edited by hand in App Store Connect:
+                # show all of it, so nothing is overwritten unseen.
+                print(f"  description (full):\n{desc}\n  (end of description)")
+            else:
+                print(f"  description (first 300): {desc[:300]}")
 
 
 def show_builds(token: str, app_id: str, version_string: str) -> None:
@@ -272,6 +277,46 @@ def show_builds(token: str, app_id: str, version_string: str) -> None:
         )
 
 
+def attach_build(token: str, app_id: str, version_string: str, build_number: str) -> int:
+    """Attach an uploaded build to the draft version. Does not submit it."""
+    version = find_draft_version(token, app_id, version_string)
+    state = (version or {}).get("attributes", {}).get("appStoreState")
+    if state != "PREPARE_FOR_SUBMISSION":
+        print(f"ERROR: version {version_string} is not an open draft (state={state})")
+        return 1
+    builds = asc_request(
+        token,
+        "GET",
+        "/builds",
+        params={
+            "filter[app]": app_id,
+            "filter[version]": build_number,
+            "filter[preReleaseVersion.version]": version_string,
+            "filter[preReleaseVersion.platform]": "IOS",
+            "limit": 5,
+        },
+    ).get("data", [])
+    if len(builds) != 1:
+        print(f"ERROR: {len(builds)} builds match {version_string} ({build_number})")
+        return 1
+    attrs = builds[0].get("attributes", {})
+    if attrs.get("processingState") != "VALID" or attrs.get("expired"):
+        print(f"ERROR: build is not usable: {attrs}")
+        return 1
+    asc_request(
+        token,
+        "PATCH",
+        f"/appStoreVersions/{version['id']}/relationships/build",
+        body={"data": {"type": "builds", "id": builds[0]["id"]}},
+    )
+    print(f"Attached build {build_number} to {version_string}.")
+    print(
+        f"usesNonExemptEncryption={attrs.get('usesNonExemptEncryption')}  "
+        f"releaseType={version.get('attributes', {}).get('releaseType')}"
+    )
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
@@ -280,6 +325,9 @@ def main() -> int:
     parser.add_argument("--show-builds", action="store_true",
                         help="Print uploaded builds and the build attached to "
                              "the version in asc_metadata.json, do not modify")
+    parser.add_argument("--attach-build", metavar="NUMBER",
+                        help="Attach this uploaded build to the draft version "
+                             "in asc_metadata.json, without submitting it")
     args = parser.parse_args()
 
     if not METADATA_FILE.exists():
@@ -311,6 +359,12 @@ def main() -> int:
     if args.show_builds:
         show_builds(token, app_id, version_string)
         return 0
+
+    if args.attach_build:
+        result = attach_build(token, app_id, version_string, args.attach_build)
+        if result == 0:
+            show_builds(token, app_id, version_string)
+        return result
 
     version = find_draft_version(token, app_id, version_string)
     if version is None:
