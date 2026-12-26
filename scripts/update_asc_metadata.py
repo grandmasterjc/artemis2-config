@@ -209,7 +209,12 @@ def show_current(token: str, app_id: str) -> None:
             print(f"  promotionalText: {la.get('promotionalText')}")
             print(f"  keywords: {la.get('keywords')}")
             desc = la.get('description') or ''
-            print(f"  description (first 300): {desc[:300]}")
+            if state == "PREPARE_FOR_SUBMISSION":
+                # The draft may have been edited by hand in App Store Connect:
+                # show all of it, so nothing is overwritten unseen.
+                print(f"  description (full):\n{desc}\n  (end of description)")
+            else:
+                print(f"  description (first 300): {desc[:300]}")
 
 
 def show_builds(token: str, app_id: str, version_string: str) -> None:
