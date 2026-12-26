@@ -1,0 +1,47 @@
+name: Launch time
+
+# Saves the Artemis III launch time for the telemetry server.
+# See worker/telemetry/README.md.
+
+on:
+  schedule:
+    # Every three hours. GitHub often starts scheduled jobs late.
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+  # When the job itself is changed: try it, but save nothing.
+  push:
+    paths:
+      - .github/workflows/launch-time.yml
+      - scripts/fetch_launch_time.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: launch-time
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Try without saving
+        if: github.event_name == 'push'
+        run: python3 scripts/fetch_launch_time.py --check
+
+      - name: Fetch and save
+        if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+        run: |
+          python3 scripts/fetch_launch_time.py state/launch-artemis-3.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/launch-artemis-3.json
+          if git diff --staged --quiet; then
+            echo "No change"
+          else
+            git commit -m "Launch time: Artemis III"
+            git pull --rebase origin main
+            git push origin main
+          fi

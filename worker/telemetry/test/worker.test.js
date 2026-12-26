@@ -10,18 +10,18 @@ import { orbitFile } from './helpers.js';
 const root = fileURLToPath(new URL('../src/', import.meta.url));
 const BASE = 'https://api.artemistracker.app/v1/telemetry/artemis-3';
 
-function server(t, { nasa, launch = inFlight, backup = () => Response.json({ result: [] }), launchTime = '', connected = true }) {
-  const calls = { nasa: 0, launch: 0, backup: 0 };
+function server(t, { nasa, launch = inFlight, backup = () => Response.json({ result: [] }), saved = () => new Response('', { status: 404 }), launchTime = '', connected = true }) {
+  const calls = { nasa: 0, launch: 0, backup: 0, saved: 0 };
   const mf = new Miniflare(convertV4MiniflareOptions({
     modulesRoot: root,
     modules: ['index.js', ...readdirSync(root).filter((f) => f !== 'index.js')].map((f) => ({ type: 'ESModule', path: root + f })),
     compatibilityDate: '2026-12-16',
     durableObjects: { FEED: { className: 'MissionFeed', useSQLite: true } },
-    bindings: { POLL_SECONDS: 1, AROW_URL: connected ? 'https://nasa.test/file.txt' : '', LAUNCH_URL: 'https://launch.test/a3', BACKUP_LAUNCH_URL: 'https://backup.test/next', LAUNCH_TIME: launchTime },
+    bindings: { POLL_SECONDS: 1, AROW_URL: connected ? 'https://nasa.test/file.txt' : '', LAUNCH_URL: 'https://launch.test/a3', BACKUP_LAUNCH_URL: 'https://backup.test/next', SAVED_LAUNCH_URL: 'https://saved.test/a3', LAUNCH_TIME: launchTime },
     outboundService: (request) => {
       const who = new URL(request.url).hostname.split('.')[0];
       calls[who]++;
-      return { nasa, launch, backup }[who](calls[who]);
+      return { nasa, launch, backup, saved }[who](calls[who]);
     },
   }));
   t.after(() => mf.dispose());
@@ -99,6 +99,15 @@ describe('the running server', { concurrency: true }, () => {
     const body = await until((b) => b.telemetry.status === 'live');
     assert.equal(body.launch.source, 'RocketLaunch.Live');
     assert.equal((await get('/health')).body.launch_problem, 'http_429');
+  });
+
+  test('when both launch services refuse us, the file from GitHub is used', async (t) => {
+    const { until } = server(t, {
+      nasa: () => new Response(orbitFile(Date.now() - 4000)), launch: refused, backup: refused,
+      saved: async () => Response.json({ ...(await inFlight().json()), checked_at: minutesAgo(200) }),
+    });
+    const body = await until((b) => b.telemetry.status === 'live');
+    assert.equal(body.launch.source, 'Launch Library 2 via GitHub');
   });
 
   test('a time set by hand works when both launch services are down', async (t) => {

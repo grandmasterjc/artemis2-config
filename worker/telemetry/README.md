@@ -64,7 +64,7 @@ Ascent and re-entry are outside the limits, so those minutes show dashes.
 
 ## Where the launch time comes from
 
-Without an exact launch time no numbers are approved, so there are three sources:
+Without an exact launch time no numbers are approved, so there are four sources:
 
 1. **Launch Library 2.** Free use is limited per address, and Cloudflare's
    addresses are shared, so we are often refused (`http_429`). The server then
@@ -74,7 +74,11 @@ Without an exact launch time no numbers are approved, so there are three sources
    lists only the next five launches, so it helps in the last days. They ask for
    the text "Data by RocketLaunch.Live" wherever their data is displayed. The
    iOS app does not display the launch time from this server.
-3. **`LAUNCH_TIME`** in `wrangler.jsonc`, set by hand. It wins over both. Empty it
+3. **`state/launch-artemis-3.json`**, saved from Launch Library by the GitHub job
+   `launch-time.yml` every three hours. GitHub's addresses change from run to
+   run, so it is refused less often. It never replaces newer data. The job fails,
+   and GitHub sends an email, when the file is more than three days old.
+4. **`LAUNCH_TIME`** in `wrangler.jsonc`, set by hand. It wins over all. Empty it
    again after the flight, and update it if the launch slips.
 
 `/health` shows which one is in use as `launch_source`.
@@ -107,8 +111,9 @@ rebuilds the real test data from its two public sources.
       (`AROW_FORMAT` in `src/missions.js`)
 - [ ] Narrow the altitude limits when the flight plan is published
 - [ ] Release iOS 2.8.0, and make the Android app read this server
-- [ ] Get an `LL2_API_KEY` in spring 2027. Without one, every lookup in the first
-      40 minutes of operation was refused or timed out (26 December 2026)
+- [ ] In spring 2027, check whether the GitHub job keeps the launch time fresh. If
+      not, get an `LL2_API_KEY`. The server's own lookups were all refused or
+      timed out in the first 40 minutes of operation (26 December 2026)
 - [ ] In the launch week, check in `/health` that the launch time is exact and
       correct. If not, set `LAUNCH_TIME`
 - [ ] Workers Paid plan. The free plan's 100,000 requests a day is about 35

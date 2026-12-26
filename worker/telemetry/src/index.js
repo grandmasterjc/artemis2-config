@@ -9,7 +9,7 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import { emptyState, ingest, publicView, telemetryPollSeconds } from './feed.js';
-import { launchPollSeconds, needsBackup, parseBackup, parseLaunch, parseManual } from './launch.js';
+import { launchPollSeconds, needsBackup, parseBackup, parseLaunch, parseManual, parseSaved } from './launch.js';
 import { MISSIONS } from './missions.js';
 
 const MAX_BYTES = 1_000_000;
@@ -77,19 +77,26 @@ export class MissionFeed extends DurableObject {
       return { ...next, launch, launchProblem: null };
     } catch (error) {
       console.warn(JSON.stringify({ event: 'launch_failed', problem: reason(error) }));
-      const backup = needsBackup(state.launch, now) ? await this.backupLaunch(mission, now) : null;
+      const backup = needsBackup(state.launch, now) ? await this.backupLaunch(state.launch, mission, now) : null;
       // Without a backup, keep the last known time. checked_at tells how old it is.
       return { ...next, launch: backup ?? state.launch, launchProblem: reason(error) };
     }
   }
 
-  async backupLaunch(mission, now) {
-    try {
-      return parseBackup(JSON.parse(await fetchText(this.env.BACKUP_LAUNCH_URL)), mission.name, now);
-    } catch (error) {
-      console.warn(JSON.stringify({ event: 'backup_launch_failed', problem: reason(error) }));
-      return null;
-    }
+  /** RocketLaunch.Live is fresher, but only knows the last days before launch. */
+  async backupLaunch(current, mission, now) {
+    const ask = async (url, read) => {
+      try {
+        return read(JSON.parse(await fetchText(url)));
+      } catch (error) {
+        console.warn(JSON.stringify({ event: 'backup_launch_failed', url, problem: reason(error) }));
+        return null;
+      }
+    };
+    return (
+      (await ask(this.env.BACKUP_LAUNCH_URL, (json) => parseBackup(json, mission.name, now))) ??
+      (await ask(this.env.SAVED_LAUNCH_URL, (json) => parseSaved(json, current, now)))
+    );
   }
 
   async updateTelemetry(state, mission) {

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseArow, parseArowTime } from '../src/arow.js';
 import { emptyState, ingest, publicView, telemetryPollSeconds } from '../src/feed.js';
-import { launchPollSeconds, needsBackup, parseBackup, parseLaunch } from '../src/launch.js';
+import { launchPollSeconds, needsBackup, parseBackup, parseLaunch, parseSaved } from '../src/launch.js';
 import { MISSIONS } from '../src/missions.js';
 import { altitudeKm, distance, norm } from '../src/physics.js';
 import { arowFile, arowTime, orbit, orbitFile } from './helpers.js';
@@ -207,4 +207,22 @@ test('launch lookups: sooner after a refusal, and the backup only when Launch Li
   assert.equal(needsBackup(launch, now), false);
   assert.equal(needsBackup({ ...launch, checkedAt: now - 2 * 3600e3 }, now), true);
   assert.equal(needsBackup(null, now), true);
+});
+
+test('the file from GitHub never replaces newer data, or an exact time with a vague one', () => {
+  const now = Date.parse('2027-06-29T12:00:00Z');
+  const file = (precision, updated) => ({
+    net: '2027-06-30T14:00:00Z', net_precision: { id: precision, name: 'x' }, status: { id: 1, name: 'Go' },
+    last_updated: updated, checked_at: '2027-06-29T09:00:00+00:00',
+  });
+  const known = (precisionId, updated) => ({ net: 0, precisionId, updatedAt: updated && Date.parse(updated) });
+  const exact = file(1, '2027-06-29T08:00:00Z');
+  assert.equal(parseSaved(exact, null, now).checkedAt, Date.parse('2027-06-29T09:00:00Z'));
+  assert.ok(parseSaved(exact, known(7, '2027-06-01T00:00:00Z'), now));
+  assert.ok(parseSaved(exact, known(1, null), now));
+  assert.equal(parseSaved(exact, known(1, '2027-06-29T10:00:00Z'), now), null);
+  assert.equal(parseSaved(file(7, '2027-06-29T08:00:00Z'), known(1, null), now), null);
+  for (const bad of [null, {}, { ...exact, checked_at: undefined }, { ...exact, checked_at: '2028-01-01T00:00:00Z' }]) {
+    assert.equal(parseSaved(bad, null, now), null);
+  }
 });

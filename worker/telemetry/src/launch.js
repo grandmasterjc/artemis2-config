@@ -32,6 +32,19 @@ export function parseBackup(json, name, now) {
   return found?.t0 ? exactTime(Date.parse(found.t0), 'RocketLaunch.Live', now) : null;
 }
 
+/**
+ * The file our own GitHub job saves from Launch Library. It can be some hours
+ * old, so it never replaces newer data, or an exact time with a vague one.
+ */
+export function parseSaved(json, current, now) {
+  const checkedAt = Date.parse(json?.checked_at);
+  const saved = parseLaunch(json, checkedAt);
+  if (!saved || !Number.isFinite(checkedAt) || checkedAt > now + 300e3) return null;
+  if (isExact(current) && !isExact(saved)) return null;
+  if (current?.updatedAt && !(saved.updatedAt >= current.updatedAt)) return null;
+  return { ...saved, source: 'Launch Library 2 via GitHub' };
+}
+
 /** The time the owner has set by hand. It wins over every other source. */
 export const parseManual = (text, now) => (text ? exactTime(Date.parse(text), 'Set by hand', now) : null);
 
