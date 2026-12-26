@@ -42,4 +42,4 @@ Cloudflare routes are path-specific, so the two coexist on the same hostname.
 
 # Telemetry server
 
-`telemetry/` is a separate worker, still a draft. See `telemetry/README.md`.
+`telemetry/` is a separate worker, in operation without a NASA feed. See `telemetry/README.md`.

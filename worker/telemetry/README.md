@@ -5,9 +5,10 @@ Library 2, checks the numbers, and gives the apps one small answer. Phones never
 contact NASA directly, so a change on NASA's side is fixed here, without an app
 update.
 
-**Status: draft. Not deployed, and no app uses it yet.** NASA has not announced
-a data feed for Artemis III, so `AROW_URL` is empty and the server answers
-`not_connected`.
+**Status: in operation since 26 December 2026, without telemetry.** NASA has not
+announced a data feed for Artemis III, so `AROW_URL` is empty and the server
+answers `not_connected`. The iOS app reads it from version 2.8.0, which is not
+released yet. The Android app does not read it.
 
 ## What the app gets
 
@@ -88,10 +89,19 @@ rebuilds the real test data from its two public sources.
 - [ ] NASA's address, and check that parameter numbers and units are unchanged
       (`AROW_FORMAT` in `src/missions.js`)
 - [ ] Narrow the altitude limits when the flight plan is published
-- [ ] The apps read this server
+- [ ] Release iOS 2.8.0, and make the Android app read this server
+- [ ] A dependable launch time. Without an exact one the server approves no
+      numbers. Launch Library limits free use per address, and Cloudflare's
+      addresses are shared: the first call after deployment got `http_429`. An
+      `LL2_API_KEY` secret gives us our own limit
 - [ ] Workers Paid plan. The free plan's 100,000 requests a day is about 35
       phones asking every 30 seconds around the clock
-- [ ] Optional `LL2_API_KEY` secret, if Launch Library limits us
 - [ ] After splashdown: set `endedAt` in `src/missions.js` and deploy
 
-Deploying is done by hand, only after the owner's go-ahead: `npx wrangler deploy`.
+## Operation
+
+- Worker `artemis-telemetry`, route `api.artemistracker.app/v1/telemetry/*`. All
+  other addresses on `api.artemistracker.app` belong to other workers.
+- Merging does not deploy. Deploying is done by hand, only after the owner's
+  go-ahead: `npx wrangler deploy`.
+- To take it out of operation, remove the route. The app then shows dashes.
