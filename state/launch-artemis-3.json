@@ -1,0 +1,16 @@
+{
+  "id": "8034d81b-af96-460c-a7b7-5c8e7f1a1d86",
+  "name": "SLS Block 1 | Artemis III",
+  "net": "2027-06-30T00:00:00Z",
+  "net_precision": {
+    "id": 7,
+    "name": "Month"
+  },
+  "status": {
+    "id": 2,
+    "name": "To Be Determined"
+  },
+  "last_updated": "2026-08-22T00:03:40Z",
+  "checked_at": "2026-12-26T15:45:31+00:00",
+  "source": "Launch Library 2"
+}
