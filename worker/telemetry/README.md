@@ -107,7 +107,10 @@ rebuilds the real test data from its two public sources.
       (`AROW_FORMAT` in `src/missions.js`)
 - [ ] Narrow the altitude limits when the flight plan is published
 - [ ] Release iOS 2.8.0, and make the Android app read this server
-- [ ] Check in `/health` that the launch time is exact and correct
+- [ ] Get an `LL2_API_KEY` in spring 2027. Without one, every lookup in the first
+      40 minutes of operation was refused or timed out (26 December 2026)
+- [ ] In the launch week, check in `/health` that the launch time is exact and
+      correct. If not, set `LAUNCH_TIME`
 - [ ] Workers Paid plan. The free plan's 100,000 requests a day is about 35
       phones asking every 30 seconds around the clock
 - [ ] After splashdown: set `endedAt` in `src/missions.js` and deploy
