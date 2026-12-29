@@ -3,13 +3,6 @@
     "status": "ok",
     "daily_users": [
       {
-        "date": "2026-09-29",
-        "active": 70,
-        "new": 16,
-        "views": 93,
-        "sessions": 76
-      },
-      {
         "date": "2026-09-30",
         "active": 177,
         "new": 24,
@@ -627,37 +620,44 @@
       },
       {
         "date": "2026-12-27",
-        "active": 85,
+        "active": 86,
         "new": 18,
-        "views": 120,
-        "sessions": 90
+        "views": 121,
+        "sessions": 89
+      },
+      {
+        "date": "2026-12-28",
+        "active": 70,
+        "new": 18,
+        "views": 100,
+        "sessions": 75
       }
     ],
     "latest": {
-      "date": "2026-12-27",
-      "active": 85,
+      "date": "2026-12-28",
+      "active": 70,
       "new": 18,
-      "views": 120,
-      "sessions": 90
+      "views": 100,
+      "sessions": 75
     },
-    "total_active_28d": 1666,
-    "total_new_28d": 329,
-    "total_sessions_28d": 1875,
-    "total_views_28d": 2166,
-    "avg_dau_7d": 66.1,
-    "avg_dau_28d": 59.5,
+    "total_active_28d": 1694,
+    "total_new_28d": 336,
+    "total_sessions_28d": 1904,
+    "total_views_28d": 2220,
+    "avg_dau_7d": 68.3,
+    "avg_dau_28d": 60.5,
     "top_countries_30d": [
       {
         "country": "United States",
-        "active": 534
+        "active": 542
       },
       {
         "country": "United Kingdom",
-        "active": 144
+        "active": 151
       },
       {
         "country": "Canada",
-        "active": 72
+        "active": 74
       },
       {
         "country": "Germany",
@@ -665,38 +665,38 @@
       },
       {
         "country": "Australia",
-        "active": 30
+        "active": 32
       },
       {
         "country": "Italy",
-        "active": 28
+        "active": 31
       },
       {
         "country": "Netherlands",
-        "active": 25
+        "active": 23
       },
       {
         "country": "Spain",
-        "active": 21
+        "active": 23
+      },
+      {
+        "country": "Indonesia",
+        "active": 19
       },
       {
         "country": "France",
-        "active": 18
-      },
-      {
-        "country": "Mexico",
-        "active": 18
+        "active": 17
       }
     ],
     "push_events_30d": {
-      "notification_receive": 952,
-      "notification_open": 197,
-      "notification_dismiss": 141,
+      "notification_receive": 951,
+      "notification_open": 196,
+      "notification_dismiss": 138,
       "notification_foreground": 7,
       "notification_toggled": 1
     },
-    "push_open_rate_30d": 0.9657,
-    "fetched_at": "2026-12-28T14:00:29.703338+00:00"
+    "push_open_rate_30d": 0.9655,
+    "fetched_at": "2026-12-29T13:24:28.357407+00:00"
   },
   "kit": {
     "status": "ok",
@@ -764,7 +764,7 @@
         "public": true
       }
     ],
-    "fetched_at": "2026-12-28T14:00:31.016268+00:00"
+    "fetched_at": "2026-12-29T13:24:29.418514+00:00"
   },
   "asc": {
     "status": "ok",
@@ -922,8 +922,8 @@
     ],
     "subscriptions": {
       "status": "ok",
-      "window_start": "2026-11-26",
-      "window_end": "2026-12-26",
+      "window_start": "2026-11-27",
+      "window_end": "2026-12-27",
       "days_with_data": 31,
       "days_attempted": 31,
       "active_subscribers": 15,
@@ -942,7 +942,7 @@
         "arr_usd": 503.35,
         "mrr_usd": 41.95,
         "proceeds_factor": 0.85,
-        "as_of": "2026-12-26"
+        "as_of": "2026-12-27"
       },
       "events_30d": {
         "Renew": 9,
@@ -1102,14 +1102,14 @@
       "total_units_30d": 15,
       "total_proceeds_usd_30d": 70.05,
       "new_subscribers_30d": 3,
-      "new_installs_30d": 37
+      "new_installs_30d": 35
     },
-    "fetched_at": "2026-12-28T14:03:00.661022+00:00"
+    "fetched_at": "2026-12-29T13:26:35.216898+00:00"
   },
   "play": {
     "status": "ok",
-    "window_start": "2026-11-29",
-    "window_end": "2026-12-28",
+    "window_start": "2026-11-30",
+    "window_end": "2026-12-29",
     "package": "no.bitfactory.artemisii.tracker",
     "by_product": {},
     "by_day": [],
@@ -1127,10 +1127,10 @@
     "active_subscriptions": 30,
     "active_trials": 1,
     "mrr_usd": 77.1711,
-    "revenue_28d_usd": 90.5,
-    "new_customers_28d": 427,
-    "active_users_28d": 1412,
-    "fetched_at": "2026-12-28T14:03:02.151589+00:00"
+    "revenue_28d_usd": 86.51,
+    "new_customers_28d": 447,
+    "active_users_28d": 1445,
+    "fetched_at": "2026-12-29T13:26:36.706300+00:00"
   },
   "bluesky": {
     "status": "ok",
@@ -1141,7 +1141,7 @@
     "posts_7d": 3,
     "likes_7d": 0,
     "reposts_7d": 0,
-    "fetched_at": "2026-12-28T14:03:03.780238+00:00"
+    "fetched_at": "2026-12-29T13:26:38.863990+00:00"
   },
   "mastodon": {
     "status": "ok",
@@ -1153,7 +1153,7 @@
     "posts_7d": 3,
     "favs_7d": 0,
     "boosts_7d": 0,
-    "fetched_at": "2026-12-28T14:03:05.435728+00:00"
+    "fetched_at": "2026-12-29T13:26:40.224510+00:00"
   },
   "threads": {
     "status": "ok",
@@ -1164,11 +1164,11 @@
     "likes_7d": 0,
     "comments_7d": 2,
     "reposts_7d": 0,
-    "fetched_at": "2026-12-28T14:03:06.935278+00:00"
+    "fetched_at": "2026-12-29T13:26:42.571939+00:00"
   },
   "instagram": {
     "status": "error",
-    "error": "HTTP 400: {\"error\":{\"message\":\"Error validating access token: Session has expired on Wednesday, 12-Aug-26 08:57:14 PDT. The current time is Monday, 28-Dec-26 06:03:07 PST.\",\"type\":\"OAuthException\",\"code\":190,\"e"
+    "error": "HTTP 400: {\"error\":{\"message\":\"Error validating access token: Session has expired on Wednesday, 12-Aug-26 08:57:14 PDT. The current time is Tuesday, 29-Dec-26 05:26:42 PST.\",\"type\":\"OAuthException\",\"code\":190,\""
   },
   "push": {
     "status": "ok",
@@ -1255,7 +1255,7 @@
         "message_id": "projects/artemis-tracker-665d8/messages/7200674829871470364"
       }
     ],
-    "fetched_at": "2026-12-28T14:03:07.252072+00:00"
+    "fetched_at": "2026-12-29T13:26:43.070737+00:00"
   },
   "roadmap": {
     "status": "ok",
@@ -1343,7 +1343,7 @@
         "note": "durable across sandbox resets"
       }
     ],
-    "fetched_at": "2026-12-28T14:03:07.252374+00:00"
+    "fetched_at": "2026-12-29T13:26:43.071058+00:00"
   },
   "targets": {
     "status": "ok",
@@ -1437,5 +1437,5 @@
       "implied_subs": 5200
     }
   },
-  "generated_at": "2026-12-28T14:03:07.252386+00:00"
+  "generated_at": "2026-12-29T13:26:43.071071+00:00"
 }
