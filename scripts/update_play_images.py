@@ -96,7 +96,8 @@ def main() -> int:
             print(f"{kind}: {len(after)} in the edit")
             if len(after) != len(files):
                 raise RuntimeError(f"{kind}: {len(files)} uploaded, {len(after)} there")
-        if not args.show:
+        # Saving makes Google check the change too, so only the dry run asks for it.
+        if args.dry_run:
             play_request(token, "POST", f"{base}:validate")
             print("Google accepts the change.")
         if args.apply:
