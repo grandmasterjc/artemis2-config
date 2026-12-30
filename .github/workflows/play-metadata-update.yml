@@ -13,6 +13,8 @@ on:
           - images-show
           - images-dry-run
           - images-apply
+          - store-page-dry-run
+          - store-page-apply
         default: show-current
       track:
         description: "Release notes track"
@@ -63,5 +65,11 @@ jobs:
               ;;
             images-apply)
               python scripts/update_play_images.py --apply
+              ;;
+            store-page-dry-run)
+              python scripts/update_play_images.py --dry-run --with-text
+              ;;
+            store-page-apply)
+              python scripts/update_play_images.py --apply --with-text
               ;;
           esac

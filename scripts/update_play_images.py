@@ -10,6 +10,9 @@ Modes:
   --apply   : upload and save. The change waits in Publishing overview until
               someone sends it for review there.
 
+--with-text also puts in the title and descriptions from play_metadata.json,
+in the same change.
+
 The app icon is never touched. Needs GOOGLE_PLAY_SERVICE_ACCOUNT_JSON, and
 for --apply the "Manage store presence" permission in Play Console.
 """
@@ -23,7 +26,8 @@ import urllib.error
 import urllib.request
 
 from update_play_metadata import (
-    METADATA_FILE, PLAY_BASE, REPO_ROOT, create_edit, delete_edit, get_access_token, play_request,
+    METADATA_FILE, PLAY_BASE, REPO_ROOT, create_edit, delete_edit, get_access_token, list_listings,
+    patch_listing, play_request,
 )
 
 UPLOAD_BASE = PLAY_BASE.replace("googleapis.com/", "googleapis.com/upload/")
@@ -63,6 +67,7 @@ def main() -> int:
     mode = parser.add_mutually_exclusive_group(required=True)
     for name in ("--show", "--dry-run", "--apply"):
         mode.add_argument(name, action="store_true")
+    parser.add_argument("--with-text", action="store_true")
     args = parser.parse_args()
 
     meta = json.loads(METADATA_FILE.read_text())
@@ -73,6 +78,11 @@ def main() -> int:
     base = f"/applications/{package}/edits/{edit}"
     committed = False
     try:
+        print("Languages:", ", ".join(l["language"] for l in list_listings(token, package, edit)))
+        if args.with_text and not args.show:
+            for lang, fields in meta["listings"].items():
+                patch_listing(token, package, edit, lang, fields)
+                print(f"Text for {lang}: {len(fields['fullDescription'])} characters")
         for kind, files in new.items():
             path = f"{base}/listings/{language}/{kind}"
             now = play_request(token, "GET", path).get("images", [])
@@ -88,7 +98,7 @@ def main() -> int:
                 raise RuntimeError(f"{kind}: {len(files)} uploaded, {len(after)} there")
         if not args.show:
             play_request(token, "POST", f"{base}:validate")
-            print("Google accepts the pictures.")
+            print("Google accepts the change.")
         if args.apply:
             play_request(token, "POST", f"{base}:commit", params={"changesNotSentForReview": "true"})
             committed = True
