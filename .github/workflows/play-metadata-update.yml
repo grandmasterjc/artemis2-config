@@ -10,6 +10,9 @@ on:
           - show-current
           - dry-run
           - apply
+          - images-show
+          - images-dry-run
+          - images-apply
         default: show-current
       track:
         description: "Release notes track"
@@ -51,5 +54,14 @@ jobs:
               ;;
             apply)
               python scripts/update_play_metadata.py --track "${{ inputs.track }}"
+              ;;
+            images-show)
+              python scripts/update_play_images.py --show
+              ;;
+            images-dry-run)
+              python scripts/update_play_images.py --dry-run
+              ;;
+            images-apply)
+              python scripts/update_play_images.py --apply
               ;;
           esac
