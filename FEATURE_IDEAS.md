@@ -179,7 +179,7 @@ Start with: White House Office of Science and Technology Policy memo (April
 2024), NIST and NASA work on lunar timekeeping.
 
 ### 14. Who owns the moon
-Status: open
+Status: used 2026-12-30 who-owns-the-moon-december-30
 Question: Can a country or a company claim land or resources on the moon?
 What the piece explains: the 1967 Outer Space Treaty, the Artemis Accords and
 why so many countries have signed, the Chinese-Russian alternative, and the
