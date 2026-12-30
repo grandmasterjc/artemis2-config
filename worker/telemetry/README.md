@@ -106,6 +106,26 @@ They replay the real flight, simulate an Artemis III orbit, feed the server
 broken data and run it in Cloudflare's own runtime. `tools/make_fixture.py`
 rebuilds the real test data from its two public sources.
 
+## Dress rehearsal
+
+`src/rehearsal.js` is the same server with a pretend NASA. It is a worker of its
+own (`artemis-rehearsal`, `wrangler.rehearsal.jsonc`), so the real server and its
+users never notice it. Open https://api.artemistracker.app/v1/rehearsal to see
+what should be on the phone right now.
+
+It plays a real half hour of Artemis II data as if it were measured now, and
+starts again every hour and half hour. On the way NASA hangs, sends wrong
+numbers, disappears, comes back, and the flight ends
+(`src/rehearsal-script.js`). Numbers are marked `Rehearsal`, and the answer has
+`rehearsal: true`.
+
+The app reads `/v1/rehearsal/telemetry`. Only debug builds can choose that
+address, in the settings under "Telemetry". Never put it in the app's remote
+config: that would show old numbers to everyone.
+
+It goes to sleep ten minutes after the last visitor. The first numbers after a
+sleep take one to two minutes.
+
 ## Before Artemis III
 
 - [ ] NASA's address, and check that parameter numbers and units are unchanged
