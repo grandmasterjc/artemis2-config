@@ -7,8 +7,9 @@
 Modes:
   --show    : list how many pictures there are now, change nothing
   --dry-run : upload to an edit, let Google validate it, then throw it away
-  --apply   : upload and save. The change waits in Publishing overview until
-              someone sends it for review there.
+  --apply   : upload, save and send for review. Google does not let this app
+              save without sending. With managed publishing on, nothing goes
+              live until someone publishes it in Play Console.
 
 --with-text also puts in the title and descriptions from play_metadata.json,
 in the same change.
@@ -101,9 +102,9 @@ def main() -> int:
             play_request(token, "POST", f"{base}:validate")
             print("Google accepts the change.")
         if args.apply:
-            play_request(token, "POST", f"{base}:commit", params={"changesNotSentForReview": "true"})
+            play_request(token, "POST", f"{base}:commit")
             committed = True
-            print("Saved. Waiting in Publishing overview, not sent for review.")
+            print("Saved and sent for review.")
     finally:
         if not committed:
             delete_edit(token, package, edit)
