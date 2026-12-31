@@ -108,6 +108,11 @@ export function publicView(state, mission, now, connected) {
             valid_until: iso(last.measuredAt + SHOW_FOR_S * 1000),
             altitude_km: round(altitudeKm(last.position), 1),
             speed_km_s: round(norm(last.velocity), 3),
+            // As NASA measured it, from the center of the Earth. The app works
+            // out where Orion is until the next measurement.
+            frame: 'J2000',
+            position_km: last.position.map((n) => round(n, 3)),
+            velocity_km_s: last.velocity.map((n) => round(n, 6)),
             source: 'NASA AROW',
           }
         : null,

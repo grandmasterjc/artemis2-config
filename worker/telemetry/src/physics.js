@@ -30,7 +30,7 @@ function acceleration([x, y, z]) {
   return [k * x * (1 + j * (1 - zz)), k * y * (1 + j * (1 - zz)), k * z * (1 + j * (3 - zz))];
 }
 
-/** Where gravity alone would take the spacecraft. Used to check, never to show. */
+/** Where gravity alone would take the spacecraft. Used to check measurements. */
 export function coast(position, velocity, seconds) {
   let r = position;
   let v = velocity;

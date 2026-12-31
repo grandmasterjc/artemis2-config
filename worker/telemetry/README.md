@@ -27,6 +27,9 @@ released yet. The Android app does not read it.
       "valid_until": "2027-06-30T19:04:20.000Z",
       "altitude_km": 441.2,
       "speed_km_s": 7.646,
+      "frame": "J2000",
+      "position_km": [6819.337, 0, 0],
+      "velocity_km_s": [0, 6.412405, 4.164294],
       "source": "NASA AROW"
     },
     "last_measured_at": "2027-06-30T18:59:20.000Z"
@@ -38,7 +41,10 @@ released yet. The Android app does not read it.
 
 - Show `measured_at`, not the current time, next to the numbers.
 - Show dashes when `measurement` is null or `valid_until` has passed.
-- Never calculate new numbers between measurements.
+- Between measurements, the app may calculate where Orion is from `position_km`
+  and `velocity_km_s` (kilometers from the center of the Earth, J2000 axes), and
+  must say that it does. Never past `valid_until`. Without them, show the
+  measured numbers as they are.
 - Count down to `launch.time` only when `time_is_exact` is true.
 
 | `status` | Meaning |
@@ -105,6 +111,26 @@ npm test
 They replay the real flight, simulate an Artemis III orbit, feed the server
 broken data and run it in Cloudflare's own runtime. `tools/make_fixture.py`
 rebuilds the real test data from its two public sources.
+
+## Dress rehearsal
+
+`src/rehearsal.js` is the same server with a pretend NASA. It is a worker of its
+own (`artemis-rehearsal`, `wrangler.rehearsal.jsonc`), so the real server and its
+users never notice it. Open https://api.artemistracker.app/v1/rehearsal to see
+what should be on the phone right now.
+
+It plays a real half hour of Artemis II data as if it were measured now, and
+starts again every hour and half hour. On the way NASA hangs, sends wrong
+numbers, disappears, comes back, and the flight ends
+(`src/rehearsal-script.js`). Numbers are marked `Rehearsal`, and the answer has
+`rehearsal: true`.
+
+The app reads `/v1/rehearsal/telemetry`. Only debug builds can choose that
+address, in the settings under "Telemetry". Never put it in the app's remote
+config: that would show old numbers to everyone.
+
+It goes to sleep ten minutes after the last visitor. The first numbers after a
+sleep take one to two minutes.
 
 ## Before Artemis III
 
