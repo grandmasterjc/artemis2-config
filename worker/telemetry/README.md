@@ -27,6 +27,9 @@ released yet. The Android app does not read it.
       "valid_until": "2027-06-30T19:04:20.000Z",
       "altitude_km": 441.2,
       "speed_km_s": 7.646,
+      "frame": "J2000",
+      "position_km": [6819.337, 0, 0],
+      "velocity_km_s": [0, 6.412405, 4.164294],
       "source": "NASA AROW"
     },
     "last_measured_at": "2027-06-30T18:59:20.000Z"
@@ -38,7 +41,10 @@ released yet. The Android app does not read it.
 
 - Show `measured_at`, not the current time, next to the numbers.
 - Show dashes when `measurement` is null or `valid_until` has passed.
-- Never calculate new numbers between measurements.
+- Between measurements, the app may calculate where Orion is from `position_km`
+  and `velocity_km_s` (kilometers from the center of the Earth, J2000 axes), and
+  must say that it does. Never past `valid_until`. Without them, show the
+  measured numbers as they are.
 - Count down to `launch.time` only when `time_is_exact` is true.
 
 | `status` | Meaning |

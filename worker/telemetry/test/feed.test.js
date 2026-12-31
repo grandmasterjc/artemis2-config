@@ -60,9 +60,13 @@ test('a low Earth orbit stays steady for a whole day', () => {
   for (let now = T; now < T + 24 * 3600e3; now += MINUTE) {
     state = ingest(state, orbitFile(now - 5000), A3, now);
     assert.equal(state.problem, null);
-    const { altitude_km, speed_km_s } = shown(state, now).measurement;
+    const { altitude_km, speed_km_s, frame, position_km, velocity_km_s } = shown(state, now).measurement;
     assert.ok(altitude_km > 435 && altitude_km < 450, String(altitude_km));
     assert.ok(speed_km_s > 7.6 && speed_km_s < 7.7);
+    // The position belongs to the same measurement as the other numbers.
+    assert.equal(frame, 'J2000');
+    assert.ok(Math.abs(altitudeKm(position_km) - altitude_km) < 0.1);
+    assert.ok(Math.abs(Math.hypot(...velocity_km_s) - speed_km_s) < 0.001);
   }
 });
 
