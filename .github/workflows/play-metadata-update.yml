@@ -8,6 +8,7 @@ on:
         type: choice
         options:
           - show-current
+          - review-status
           - dry-run
           - apply
           - images-show
@@ -50,6 +51,9 @@ jobs:
           case "${{ inputs.mode }}" in
             show-current)
               python scripts/update_play_metadata.py --show-current --track "${{ inputs.track }}"
+              ;;
+            review-status)
+              python scripts/update_play_metadata.py --review-status
               ;;
             dry-run)
               python scripts/update_play_metadata.py --dry-run --track "${{ inputs.track }}"

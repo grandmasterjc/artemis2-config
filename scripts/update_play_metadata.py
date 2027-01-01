@@ -6,6 +6,7 @@ Reads play_metadata.json from repo root with:
 
 Modes:
   --show-current : print current listing + active draft, do nothing
+  --review-status: print how far each release is in Google's review, do nothing
   --dry-run      : build edit, stage changes, then ABORT (no commit)
   apply (default): build edit, stage changes, COMMIT
 
@@ -187,15 +188,35 @@ def show_current(token: str, package: str) -> None:
         delete_edit(token, package, edit_id)
 
 
+def show_review_status(token: str, package: str) -> None:
+    """Only reads, and opens no edit. Google does not tell the status of the store page here."""
+    for track in ("production", "internal"):
+        data = play_request(
+            token, "GET", f"/applications/{package}/tracks/{track}/releases"
+        )
+        for release in data.get("releases", []):
+            state = release.get("releaseLifecycleState", "?").removeprefix(
+                "RELEASE_LIFECYCLE_STATE_"
+            )
+            codes = [a.get("versionCode") for a in release.get("activeArtifacts", [])]
+            print(f"Release: {track} | {release.get('releaseName')} | {codes} | {state}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--show-current", action="store_true")
+    parser.add_argument("--review-status", action="store_true")
     parser.add_argument(
         "--track", default="production",
         help="Track for release notes (production, internal, alpha, beta)",
     )
     args = parser.parse_args()
+
+    if args.review_status:
+        package = os.environ.get("GOOGLE_PLAY_PACKAGE", "no.bitfactory.artemisii")
+        show_review_status(get_access_token(), package)
+        return 0
 
     if args.show_current and not METADATA_FILE.exists():
         # Allow show-current without metadata file; use default package
