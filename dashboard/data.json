@@ -3,13 +3,6 @@
     "status": "ok",
     "daily_users": [
       {
-        "date": "2026-10-03",
-        "active": 62,
-        "new": 10,
-        "views": 73,
-        "sessions": 63
-      },
-      {
         "date": "2026-10-04",
         "active": 94,
         "new": 23,
@@ -623,41 +616,48 @@
         "active": 60,
         "new": 16,
         "views": 86,
-        "sessions": 67
+        "sessions": 68
       },
       {
         "date": "2026-12-31",
         "active": 75,
         "new": 22,
         "views": 99,
-        "sessions": 87
+        "sessions": 85
+      },
+      {
+        "date": "2027-01-01",
+        "active": 67,
+        "new": 23,
+        "views": 124,
+        "sessions": 85
       }
     ],
     "latest": {
-      "date": "2026-12-31",
-      "active": 75,
-      "new": 22,
-      "views": 99,
-      "sessions": 87
+      "date": "2027-01-01",
+      "active": 67,
+      "new": 23,
+      "views": 124,
+      "sessions": 85
     },
-    "total_active_28d": 1798,
-    "total_new_28d": 390,
-    "total_sessions_28d": 2022,
-    "total_views_28d": 2481,
-    "avg_dau_7d": 72.0,
-    "avg_dau_28d": 64.2,
+    "total_active_28d": 1783,
+    "total_new_28d": 401,
+    "total_sessions_28d": 2009,
+    "total_views_28d": 2502,
+    "avg_dau_7d": 73.0,
+    "avg_dau_28d": 63.7,
     "top_countries_30d": [
       {
         "country": "United States",
-        "active": 564
+        "active": 569
       },
       {
         "country": "United Kingdom",
-        "active": 161
+        "active": 164
       },
       {
         "country": "Canada",
-        "active": 83
+        "active": 84
       },
       {
         "country": "Germany",
@@ -665,11 +665,15 @@
       },
       {
         "country": "Australia",
-        "active": 36
+        "active": 37
       },
       {
         "country": "Italy",
         "active": 31
+      },
+      {
+        "country": "Norway",
+        "active": 30
       },
       {
         "country": "Netherlands",
@@ -677,26 +681,22 @@
       },
       {
         "country": "Spain",
-        "active": 22
+        "active": 23
       },
       {
-        "country": "Norway",
+        "country": "Indonesia",
         "active": 21
-      },
-      {
-        "country": "France",
-        "active": 19
       }
     ],
     "push_events_30d": {
-      "notification_receive": 946,
+      "notification_receive": 944,
       "notification_open": 197,
-      "notification_dismiss": 135,
+      "notification_dismiss": 134,
       "notification_foreground": 7,
       "notification_toggled": 1
     },
     "push_open_rate_30d": 0.9657,
-    "fetched_at": "2027-01-01T13:29:23.332552+00:00"
+    "fetched_at": "2027-01-02T12:00:47.348184+00:00"
   },
   "kit": {
     "status": "ok",
@@ -764,7 +764,7 @@
         "public": true
       }
     ],
-    "fetched_at": "2027-01-01T13:29:24.160918+00:00"
+    "fetched_at": "2027-01-02T12:00:48.562167+00:00"
   },
   "asc": {
     "status": "ok",
@@ -922,16 +922,16 @@
     ],
     "subscriptions": {
       "status": "ok",
-      "window_start": "2026-11-30",
-      "window_end": "2026-12-30",
+      "window_start": "2026-12-01",
+      "window_end": "2026-12-31",
       "days_with_data": 31,
       "days_attempted": 31,
       "active_subscribers": 15,
       "active_breakdown": {
         "active_total": 15,
         "by_product": {
-          "Artemis+ Yearly": 5,
-          "Artemis+ Monthly": 10
+          "Artemis+ Monthly": 10,
+          "Artemis+ Yearly": 5
         },
         "by_country": [
           {
@@ -942,24 +942,24 @@
         "arr_usd": 503.35,
         "mrr_usd": 41.95,
         "proceeds_factor": 0.85,
-        "as_of": "2026-12-30"
+        "as_of": "2026-12-31"
       },
       "events_30d": {
-        "Renew": 10,
+        "Renew": 9,
         "Paid Subscription from Introductory Offer": 2,
         "Grace Period from Introductory Offer": 1,
         "Reactivate": 1,
         "Start Introductory Offer": 2,
         "Cancel": 1
       },
-      "event_days_with_data": 15,
+      "event_days_with_data": 14,
       "cancel_events_30d": 1,
       "refund_events_30d": 0,
       "monthly_churn": 0.0667,
       "by_product": {
         "no.bitfactory.artemisii.tracker.monthly": {
-          "units": 13,
-          "proceeds_usd": 44.79,
+          "units": 12,
+          "proceeds_usd": 41.99,
           "name": "Artemis+ Monthly"
         },
         "no.bitfactory.artemisii.tracker.yearly": {
@@ -969,13 +969,6 @@
         }
       },
       "by_day": [
-        {
-          "date": "2026-11-30",
-          "monthly": 1,
-          "yearly": 0,
-          "other": 0,
-          "proceeds_usd": 2.8
-        },
         {
           "date": "2026-12-04",
           "monthly": 0,
@@ -1071,8 +1064,8 @@
       "by_country": [
         {
           "country": "US",
-          "units": 10,
-          "proceeds_usd": 36.4
+          "units": 9,
+          "proceeds_usd": 33.6
         },
         {
           "country": "BR",
@@ -1096,20 +1089,20 @@
         }
       ],
       "by_order_type": {
-        "Standard": 13,
+        "Standard": 12,
         "Free Trial Intro Offer": 2
       },
-      "total_units_30d": 15,
-      "total_proceeds_usd_30d": 72.85,
+      "total_units_30d": 14,
+      "total_proceeds_usd_30d": 70.05,
       "new_subscribers_30d": 2,
-      "new_installs_30d": 36
+      "new_installs_30d": 37
     },
-    "fetched_at": "2027-01-01T13:30:33.295847+00:00"
+    "fetched_at": "2027-01-02T12:02:50.746859+00:00"
   },
   "play": {
     "status": "ok",
-    "window_start": "2026-12-03",
-    "window_end": "2027-01-01",
+    "window_start": "2026-12-04",
+    "window_end": "2027-01-02",
     "package": "no.bitfactory.artemisii.tracker",
     "by_product": {},
     "by_day": [],
@@ -1128,9 +1121,9 @@
     "active_trials": 1,
     "mrr_usd": 77.1711,
     "revenue_28d_usd": 90.5,
-    "new_customers_28d": 494,
-    "active_users_28d": 1520,
-    "fetched_at": "2027-01-01T13:30:34.225896+00:00"
+    "new_customers_28d": 505,
+    "active_users_28d": 1503,
+    "fetched_at": "2027-01-02T12:02:52.119925+00:00"
   },
   "bluesky": {
     "status": "ok",
@@ -1141,7 +1134,7 @@
     "posts_7d": 0,
     "likes_7d": 0,
     "reposts_7d": 0,
-    "fetched_at": "2027-01-01T13:30:34.931943+00:00"
+    "fetched_at": "2027-01-02T12:02:53.857559+00:00"
   },
   "mastodon": {
     "status": "ok",
@@ -1153,7 +1146,7 @@
     "posts_7d": 0,
     "favs_7d": 0,
     "boosts_7d": 0,
-    "fetched_at": "2027-01-01T13:30:35.903864+00:00"
+    "fetched_at": "2027-01-02T12:02:55.267801+00:00"
   },
   "threads": {
     "status": "ok",
@@ -1164,11 +1157,11 @@
     "likes_7d": 0,
     "comments_7d": 0,
     "reposts_7d": 0,
-    "fetched_at": "2027-01-01T13:30:36.894167+00:00"
+    "fetched_at": "2027-01-02T12:02:56.352024+00:00"
   },
   "instagram": {
     "status": "error",
-    "error": "HTTP 400: {\"error\":{\"message\":\"Error validating access token: Session has expired on Wednesday, 12-Aug-26 08:57:14 PDT. The current time is Friday, 01-Jan-27 05:30:36 PST.\",\"type\":\"OAuthException\",\"code\":190,\"e"
+    "error": "HTTP 400: {\"error\":{\"message\":\"Error validating access token: Session has expired on Wednesday, 12-Aug-26 08:57:14 PDT. The current time is Saturday, 02-Jan-27 04:02:56 PST.\",\"type\":\"OAuthException\",\"code\":190,"
   },
   "push": {
     "status": "ok",
@@ -1255,7 +1248,7 @@
         "message_id": "projects/artemis-tracker-665d8/messages/7200674829871470364"
       }
     ],
-    "fetched_at": "2027-01-01T13:30:37.062347+00:00"
+    "fetched_at": "2027-01-02T12:02:56.724922+00:00"
   },
   "roadmap": {
     "status": "ok",
@@ -1343,7 +1336,7 @@
         "note": "durable across sandbox resets"
       }
     ],
-    "fetched_at": "2027-01-01T13:30:37.062695+00:00"
+    "fetched_at": "2027-01-02T12:02:56.725167+00:00"
   },
   "targets": {
     "status": "ok",
@@ -1437,5 +1430,5 @@
       "implied_subs": 5200
     }
   },
-  "generated_at": "2027-01-01T13:30:37.062707+00:00"
+  "generated_at": "2027-01-02T12:02:56.725177+00:00"
 }
